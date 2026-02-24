@@ -1,0 +1,108 @@
+/* Saray Admin Theme */
+
+body {
+    background: #0b0f1a !important;
+    color: #f5f5f5 !important;
+    font-family: "Inter", "Segoe UI", sans-serif !important;
+}
+
+.sidebar {
+    background: linear-gradient(180deg, #05070f, #0d1324) !important;
+    border-right: 1px solid rgba(255, 215, 0, 0.2) !important;
+}
+
+.sidebar .nav-link {
+    color: #eaeaea !important;
+    font-weight: 500;
+    border-radius: 10px;
+    margin: 4px 10px;
+    padding: 10px 14px;
+    transition: 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255, 215, 0, 0.15) !important;
+    color: #ffd700 !important;
+}
+
+.sidebar .nav-link.active {
+    background: rgba(255, 215, 0, 0.2) !important;
+    color: #ffd700 !important;
+    font-weight: 700;
+}
+
+.navbar {
+    background: rgba(5, 7, 15, 0.95) !important;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2) !important;
+}
+
+.card {
+    background: rgba(18, 24, 40, 0.95) !important;
+    border: 1px solid rgba(255, 215, 0, 0.15) !important;
+    border-radius: 18px !important;
+    box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.4);
+}
+
+.table {
+    color: #ffffff !important;
+}
+
+.table thead {
+    background: rgba(255, 215, 0, 0.08) !important;
+    color: #ffd700 !important;
+    font-weight: 700;
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 215, 0, 0.08) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #ffd700, #ffb700) !important;
+    border: none !important;
+    color: #0b0f1a !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    padding: 10px 16px !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #ffb700, #ffd700) !important;
+    transform: scale(1.03);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    color: #ffd700 !important;
+    border-radius: 12px !important;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 215, 0, 0.12) !important;
+}
+
+input, select, textarea {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    color: white !important;
+    border-radius: 12px !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none !important;
+    box-shadow: 0px 0px 10px rgba(255, 215, 0, 0.4) !important;
+}
+
+a {
+    color: #ffd700 !important;
+}
+
+a:hover {
+    color: #ffcc00 !important;
+}
+
+footer {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}

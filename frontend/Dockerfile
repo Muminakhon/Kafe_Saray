@@ -1,0 +1,16 @@
+# Build Stage
+FROM node:20-alpine as build
+WORKDIR /app
+COPY package*.json ./
+# Since we manually created files, we might not have package-lock.json yet.
+# Installing dependencies.
+RUN npm install
+COPY . .
+RUN npm run build
+
+# Production Stage
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

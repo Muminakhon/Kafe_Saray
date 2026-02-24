@@ -1,0 +1,33 @@
+{% extends "sqladmin/base.html" %}
+{% block body %}
+
+<div style="max-width: 420px; margin: 70px auto; padding: 30px; background: white; border-radius: 16px; box-shadow: 0px 0px 15px rgba(0,0,0,0.15);">
+
+    <h2 style="text-align:center; margin-bottom: 25px;">
+        Вход в админ-панель
+    </h2>
+
+    <form method="post" action="{{ url_for('admin:login') }}">
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight:600;">Email</label>
+            <input type="email" name="email" required
+                   style="width:100%; padding:10px; border-radius:10px; border:1px solid #ccc;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight:600;">Пароль</label>
+            <input type="password" name="password" required
+                   style="width:100%; padding:10px; border-radius:10px; border:1px solid #ccc;">
+        </div>
+
+        <button type="submit"
+                style="width:100%; padding:12px; background:#111827; color:white; border:none; border-radius:10px; font-weight:600;">
+            Войти
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
