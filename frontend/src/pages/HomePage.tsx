@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
 import logo from "../assets/saray_logo.jpg";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import AiChatWidget from "../components/AiChatWidget";
@@ -24,6 +24,7 @@ export default function HomePage() {
 
   const [textIndex, setTextIndex] = useState(0);
   const [settings, setSettings] = useState<SiteSettings>({});
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
 
   const popularDishes = [
     {
@@ -77,15 +78,55 @@ export default function HomePage() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const playVideo = () => {
+      const playPromise = video.play();
+      if (playPromise) {
+        playPromise.catch(() => {
+          // Mobile browsers may wait for the first user gesture.
+        });
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        playVideo();
+      }
+    };
+
+    playVideo();
+    window.addEventListener("touchstart", playVideo, { once: true, passive: true });
+    window.addEventListener("pointerdown", playVideo, { once: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener("touchstart", playVideo);
+      window.removeEventListener("pointerdown", playVideo);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
   return (
     <>
       <div className="main-bg">
         <video
+          ref={heroVideoRef}
           src="/saray_video_bg.mp4"
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
+          poster={aboutImg}
+          aria-hidden="true"
+          tabIndex={-1}
           className="video-bg"
         ></video>
         <div className="video-fade-bottom"></div>

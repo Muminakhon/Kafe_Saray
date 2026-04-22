@@ -14,7 +14,7 @@ export default defineConfig({
     },
   },
   server: {
-    allowedHosts: ["minna-unstatistical-moses.ngrok-free.dev"],
+    allowedHosts: true,
 
     proxy: {
       "/api": {

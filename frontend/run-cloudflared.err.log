@@ -1,0 +1,35 @@
+2026-04-22T06:45:30Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-04-22T06:45:30Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-04-22T06:45:35Z INF +--------------------------------------------------------------------------------------------+
+2026-04-22T06:45:35Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-04-22T06:45:35Z INF |  https://flyer-legitimate-hudson-contractors.trycloudflare.com                             |
+2026-04-22T06:45:35Z INF +--------------------------------------------------------------------------------------------+
+2026-04-22T06:45:35Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-04-22T06:45:35Z INF Version 2026.3.0 (Checksum 59b12880b24af581cf5b1013db601c7d843b9b097e9c78aa5957c7f39f741885)
+2026-04-22T06:45:35Z INF GOOS: windows, GOVersion: go1.24.13, GoArch: amd64
+2026-04-22T06:45:35Z INF Settings: map[ha-connections:1 p:http2 protocol:http2 url:http://127.0.0.1:5173]
+2026-04-22T06:45:35Z INF cloudflared will not automatically update on Windows systems.
+2026-04-22T06:45:46Z ERR Failed to fetch features, default to disable error="lookup cfd-features.argotunnel.com: dnsquery: This operation returned because the timeout period expired."
+2026-04-22T06:45:46Z INF Generated Connector ID: 485917e7-660d-4e71-8af0-1c26df28da64
+2026-04-22T06:45:46Z WRN Unable to lookup protocol percentage.
+2026-04-22T06:45:46Z INF Initial protocol http2
+2026-04-22T06:45:46Z INF ICMP proxy will use 10.157.154.170 as source for IPv4
+2026-04-22T06:45:46Z INF ICMP proxy will use fe80::4f2:f6ab:5341:254e in zone Беспроводная сеть as source for IPv6
+2026-04-22T06:45:46Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-04-22T06:45:46Z INF ICMP proxy will use 10.157.154.170 as source for IPv4
+2026-04-22T06:45:46Z INF ICMP proxy will use fe80::4f2:f6ab:5341:254e in zone Беспроводная сеть as source for IPv6
+2026-04-22T06:45:46Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-04-22T06:45:47Z INF Registered tunnel connection connIndex=0 connection=a8fd7c46-519c-4530-9af5-02a0ae01043c event=0 ip=198.41.192.7 location=dme05 protocol=http2
+2026-04-22T06:51:05Z INF Lost connection with the edge connIndex=0
+2026-04-22T06:51:05Z ERR Serve tunnel error error="connection with edge closed" connIndex=0 event=0 ip=198.41.192.7
+2026-04-22T06:51:05Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.192.7
+2026-04-22T06:51:05Z ERR failed to serve incoming request error="Error shutting down control stream: context canceled"
+2026-04-22T06:51:06Z ERR Connection terminated error="connection with edge closed" connIndex=0
+2026-04-22T06:51:20Z INF Registered tunnel connection connIndex=0 connection=576fe7d7-92c0-49db-a42c-4dc83710dbee event=0 ip=198.41.192.7 location=dme05 protocol=http2
+2026-04-22T06:55:51Z ERR Failed to refresh DNS local resolver error="lookup region1.v2.argotunnel.com: i/o timeout"
+2026-04-22T06:56:32Z INF Lost connection with the edge connIndex=0
+2026-04-22T06:56:32Z ERR Serve tunnel error error="connection with edge closed" connIndex=0 event=0 ip=198.41.192.7
+2026-04-22T06:56:32Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.192.7
+2026-04-22T06:56:32Z ERR failed to serve incoming request error="Error shutting down control stream: client disconnected"
+2026-04-22T06:56:33Z ERR Connection terminated error="connection with edge closed" connIndex=0
+2026-04-22T06:56:38Z INF Registered tunnel connection connIndex=0 connection=e76668f9-fdca-40d4-96e8-03ce9379bef7 event=0 ip=198.41.192.7 location=dme05 protocol=http2

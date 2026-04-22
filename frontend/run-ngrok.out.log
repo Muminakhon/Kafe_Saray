@@ -1,0 +1,10 @@
+t=2026-04-22T11:57:19+0500 lvl=info msg="no configuration paths supplied"
+t=2026-04-22T11:57:19+0500 lvl=info msg="using configuration at default config path" path=C:\\Users\\user\\AppData\\Local\\ngrok\\ngrok.yml
+t=2026-04-22T11:57:19+0500 lvl=info msg="open config file" path=C:\\Users\\user\\AppData\\Local\\ngrok\\ngrok.yml err=nil
+t=2026-04-22T11:57:19+0500 lvl=info msg="FIPS 140 mode" enabled=false
+t=2026-04-22T11:57:19+0500 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+t=2026-04-22T11:57:20+0500 lvl=info msg="client session established" obj=tunnels.session
+t=2026-04-22T11:57:20+0500 lvl=info msg="tunnel session started" obj=tunnels.session
+t=2026-04-22T11:57:21+0500 lvl=info msg="started tunnel" obj=tunnels name=command_line addr=http://localhost:5173 url=https://pug-grudge-sprinkler.ngrok-free.dev
+t=2026-04-22T11:57:36+0500 lvl=info msg=start pg=/api/tunnels id=b4ca24369074b0a8
+t=2026-04-22T11:57:36+0500 lvl=info msg=end pg=/api/tunnels id=b4ca24369074b0a8 status=200 dur=11.1234ms
