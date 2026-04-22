@@ -7,6 +7,13 @@ from ..core.database import get_db
 from ..auth.dependencies import get_current_admin_user, get_current_active_user
 from . import schemas, crud
 
+try:
+    from fastapi_cache.decorator import cache
+except ImportError:
+    # No-op decorator if library not installed
+    def cache(*args, **kwargs):
+        return lambda func: func
+
 router = APIRouter(prefix="/tables", tags=["tables"])
 zone_router = APIRouter(prefix="/zones", tags=["zones"])
 
@@ -21,6 +28,7 @@ async def create_zone(
 
 
 @zone_router.get("/", response_model=List[schemas.ZoneRead])
+@cache(expire=300)
 async def list_zones(db: Annotated[AsyncSession, Depends(get_db)]):
     return await crud.get_zones(db)
 
@@ -35,6 +43,7 @@ async def create_table(
 
 
 @router.get("/", response_model=List[schemas.TableRead])
+@cache(expire=300)
 async def list_tables(
     db: Annotated[AsyncSession, Depends(get_db)],
     user=Depends(get_current_active_user),

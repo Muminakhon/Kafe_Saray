@@ -6,6 +6,8 @@ from sqlalchemy import Integer, ForeignKey, DateTime, Enum, DECIMAL
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..core.database import Base
+from ..users.models import User
+from ..dishes.models import Dish
 
 
 class OrderStatus(str, enum.Enum):
@@ -50,4 +52,8 @@ class OrderItem(Base):
     unit_price: Mapped[float] = mapped_column(DECIMAL(10, 2))
 
     order: Mapped["Order"] = relationship(back_populates="items")
-    dish = relationship("Dish")
+    dish = relationship("Dish", lazy="selectin")
+
+    @property
+    def dish_name(self) -> str:
+        return self.dish.name if self.dish else "Блюдо"

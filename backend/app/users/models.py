@@ -38,3 +38,7 @@ class User(Base):
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    @property
+    def role_name(self) -> Optional[str]:
+        return self.role_obj.name.upper() if self.role_obj and self.role_obj.name else None

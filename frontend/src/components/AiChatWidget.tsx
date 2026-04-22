@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Mic, MicOff } from "lucide-react";
+import { useWebSocket } from "../hooks/useWebSocket";
+import { useAuth } from "../context/AuthContext";
 
 type Message = {
   role: "user" | "ai";
@@ -12,19 +14,62 @@ export default function AiChatWidget() {
   const [loading, setLoading] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<any>(null);
+  const { user } = useAuth();
 
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "ai",
-      text: "Здравствуйте! Я ваш помощник в Saray, всегда к вашим услугам.\nЧем могу быть полезен? 😊",
+      text: "Здравствуйте! Я ваш помощник в Saray, всегда к вашим услугам.\nЧем могу быть полезен?",
     },
   ]);
+
+  const token = localStorage.getItem("token");
+  const { lastMessage, readyState, sendMessage: sendWSMessage } = useWebSocket(
+    user && token ? `/ws/ai/chat?token=${encodeURIComponent(token)}` : null
+  );
 
   const chatEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open]);
+
+  // Handle incoming WebSocket messages
+  useEffect(() => {
+    if (lastMessage) {
+      if (lastMessage.type === "processing") {
+        setLoading(true);
+      } else if (lastMessage.type === "content") {
+        setLoading(false);
+        setMessages((prev) => {
+          const last = prev[prev.length - 1];
+          if (last && last.role === "ai" && last.text !== "...") {
+            const newMessages = [...prev];
+            newMessages[newMessages.length - 1] = {
+              ...last,
+              text: lastMessage.full_text,
+            };
+            return newMessages;
+          } else {
+            // Replace "..." placeholder if it exists, otherwise add new
+            const filtered = (last && last.text === "...") ? prev.slice(0, -1) : prev;
+            return [...filtered, { role: "ai", text: lastMessage.delta }];
+          }
+        });
+      } else if (lastMessage.type === "done") {
+        setLoading(false);
+      } else if (lastMessage.type === "error") {
+        setLoading(false);
+        const errorText = `Ошибка: ${lastMessage.message}`;
+        setMessages((prev) => {
+          if (prev.length > 0 && prev[prev.length - 1].text === errorText) {
+            return prev;
+          }
+          return [...prev, { role: "ai", text: errorText }];
+        });
+      }
+    }
+  }, [lastMessage]);
 
   useEffect(() => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -68,35 +113,14 @@ export default function AiChatWidget() {
     setInput("");
 
     setMessages((prev) => [...prev, { role: "user", text: userText }]);
+    setLoading(true);
 
-    try {
-      setLoading(true);
-
-      const res = await fetch("/api/ai/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userText }),
-      });
-
-      if (!res.ok) {
-        throw new Error("Ошибка сервера");
-      }
-
-      const data = await res.json();
-
-      setMessages((prev) => [
-        ...prev,
-        { role: "ai", text: data.reply || "Ошибка: нет ответа 😢" },
-      ]);
-    } catch (error) {
-      setMessages((prev) => [
-        ...prev,
-        { role: "ai", text: "❌ Сервер недоступен 😭" },
-      ]);
-    } finally {
-      setLoading(false);
-    }
+    sendWSMessage({ message: userText });
   };
+
+  const statusColor =
+    readyState === WebSocket.OPEN ? "#4ade80" :
+      readyState === WebSocket.CONNECTING ? "#fbbf24" : "#f87171";
 
   return (
     <>
@@ -112,7 +136,26 @@ export default function AiChatWidget() {
             <div className="saray-ai-avatar">S</div>
             <div>
               <div className="saray-ai-name">Saray AI</div>
-              <div className="saray-ai-status">Онлайн • помощник</div>
+              <div className="saray-ai-status" style={{ display: "flex", alignItems: "center" }}>
+                {!token ? (
+                  <span style={{ color: "#9ca3af", fontSize: "12px" }}>Вы не вошли в систему</span>
+                ) : (
+                  <>
+                    <span
+                      className="status-dot"
+                      style={{
+                        display: "inline-block",
+                        width: "8px",
+                        height: "8px",
+                        borderRadius: "50%",
+                        backgroundColor: statusColor,
+                        marginRight: "6px"
+                      }}
+                    />
+                    Онлайн • помощник
+                  </>
+                )}
+              </div>
             </div>
           </div>
 
@@ -132,7 +175,7 @@ export default function AiChatWidget() {
           ))}
 
           {loading && (
-            <div className="saray-ai-message ai"> Думаю...</div>
+            <div className="saray-ai-message ai thinking">Думаю...</div>
           )}
 
           <div ref={chatEndRef}></div>
@@ -156,7 +199,7 @@ export default function AiChatWidget() {
           </button>
 
           <button className="saray-ai-send" onClick={sendMessage} disabled={isListening}>
-            ➤
+            &gt;
           </button>
         </div>
       </div>

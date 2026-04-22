@@ -65,9 +65,9 @@ async def init_db():
 
         # 3. Create Zones
         zones = [
-            {"name": "Main Hall", "type": "MAIN", "description": "General seating area"},
-            {"name": "VIP Room", "type": "VIP", "description": "Private room for events"},
-            {"name": "Terrace", "type": "TERRACE", "description": "Outdoor seating with view"},
+            {"name": "Зал", "type": "MAIN", "description": "Основная зона посадки"},
+            {"name": "VIP-зал", "type": "VIP", "description": "Закрытая зона для мероприятий"},
+            {"name": "Терраса", "type": "TERRACE", "description": "Открытая зона с видом"},
         ]
         for z in zones:
             stmt = select(Zone).where(Zone.name == z["name"])
@@ -78,7 +78,7 @@ async def init_db():
 
         # 4. Create Tables (Example)
         # Fetch Main Hall
-        stmt = select(Zone).where(Zone.name == "Main Hall")
+        stmt = select(Zone).where(Zone.name == "Зал")
         main_hall = (await session.execute(stmt)).scalar_one_or_none()
         if main_hall:
            # Check if tables exist

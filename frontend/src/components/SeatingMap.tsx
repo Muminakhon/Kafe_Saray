@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import api from '../api/client';
 import { Sofa, Square, Info, Loader2 } from 'lucide-react';
+import { useWebSocket } from '../hooks/useWebSocket';
 
 interface Table {
     id: number;
@@ -33,6 +34,27 @@ const SeatingMap: React.FC<SeatingMapProps> = ({ bookingTime, onTableSelect, sel
     const [tables, setTables] = useState<Table[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    const { lastMessage } = useWebSocket('/ws/tables');
+    const lastProcessedMessageRef = useRef<any>(null);
+
+    useEffect(() => {
+        if (lastMessage && lastMessage.type === 'TABLE_STATUS_CHANGED') {
+            setTables(prev => prev.map(t =>
+                t.id === lastMessage.table_id
+                    ? { ...t, is_available: lastMessage.status === 'FREE' }
+                    : t
+            ));
+
+            if (lastProcessedMessageRef.current !== lastMessage) {
+                if (selectedTableId === lastMessage.table_id && lastMessage.status === 'BOOKED') {
+                    onTableSelect(null);
+                    alert('К сожалению, этот столик только что забронировали. Пожалуйста, выберите другой.');
+                }
+                lastProcessedMessageRef.current = lastMessage;
+            }
+        }
+    }, [lastMessage, selectedTableId, onTableSelect]);
 
     useEffect(() => {
         const fetchZones = async () => {
@@ -81,7 +103,6 @@ const SeatingMap: React.FC<SeatingMapProps> = ({ bookingTime, onTableSelect, sel
                 </div>
             )}
 
-            {/* ZONE TABS */}
             <div className="saray-map-tabs">
                 {zones.map(z => (
                     <button
@@ -94,12 +115,11 @@ const SeatingMap: React.FC<SeatingMapProps> = ({ bookingTime, onTableSelect, sel
                 ))}
             </div>
 
-            {/* MAP AREA */}
             <div className="saray-map-area">
                 {loading && (
                     <div className="saray-map-loader">
                         <Loader2 className="animate-spin text-[#d7a44f]" size={40} />
-                        <p className="font-bold tracking-widest text-xs uppercase mt-2">Колдуем над столиками...</p>
+                        <p className="font-bold tracking-widest text-xs uppercase mt-2">Подбираем столики...</p>
                     </div>
                 )}
 
@@ -128,12 +148,10 @@ const SeatingMap: React.FC<SeatingMapProps> = ({ bookingTime, onTableSelect, sel
                                         width: isSofa ? '135px' : '95px',
                                         height: '95px',
                                         borderRadius: isRound ? '50%' : isSofa ? '30px' : '16px',
-                                        background: '#d7a44f',
-                                        border: '4px solid white',
                                         zIndex: 100,
-                                        boxShadow: '0 0 20px rgba(215, 164, 79, 0.8)'
+                                        boxShadow: isSelected ? '0 0 25px rgba(255, 255, 240, 0.6)' : '0 2px 10px rgba(0, 0, 0, 0.3)'
                                     }}
-                                    title={`${t.type === 'SOFA' ? 'Диван' : 'Стол'} ${t.number} (${t.capacity} чел)`}
+                                    title={`${t.type === 'SOFA' ? 'Диван' : 'Стол'} ${t.number} (${t.capacity} чел.)`}
                                 >
                                     <div className="node-icon" style={{ color: 'black' }}>
                                         {isSofa ? <Sofa size={24} /> : <Square size={20} />}
@@ -149,10 +167,9 @@ const SeatingMap: React.FC<SeatingMapProps> = ({ bookingTime, onTableSelect, sel
                 </div>
             </div>
 
-            {/* LEGEND */}
             <div className="saray-map-legend">
                 <div className="legend-item">
-                    <div className="legend-dot free" style={{ background: 'rgba(40, 40, 40, 0.8)' }}></div>
+                    <div className="legend-dot free"></div>
                     <span>Свободно</span>
                 </div>
                 <div className="legend-item">
@@ -165,7 +182,7 @@ const SeatingMap: React.FC<SeatingMapProps> = ({ bookingTime, onTableSelect, sel
                 </div>
                 <div className="legend-item info">
                     <Info size={14} />
-                    <span>Прокрутите карту, чтобы увидеть всё</span>
+                    <span>Прокрутите карту, чтобы увидеть все столики</span>
                     <span className="ml-2 text-[10px] opacity-40">({activeTables.length} объектов)</span>
                 </div>
             </div>

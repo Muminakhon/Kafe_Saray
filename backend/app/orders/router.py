@@ -34,11 +34,20 @@ async def get_all_orders(
     return await service.get_all_orders(db)
 
 
-@router.put("/{order_id}/status")
-async def update_status(
-    order_id: int,
-    status: models.OrderStatus,
+@router.get("/admin/all", response_model=List[schemas.OrderRead])
+async def get_all_orders_admin_alias(
     db: Annotated[AsyncSession, Depends(get_db)],
     admin=Depends(get_current_admin_user)
 ):
-    return await service.update_order_status(db, order_id, status)
+    return await service.get_all_orders(db)
+
+
+@router.put("/{order_id}/status", response_model=schemas.OrderRead)
+@router.patch("/{order_id}/status", response_model=schemas.OrderRead)
+async def update_status(
+    order_id: int,
+    payload: schemas.OrderStatusUpdate,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    admin=Depends(get_current_admin_user)
+):
+    return await service.update_order_status(db, order_id, payload.status)

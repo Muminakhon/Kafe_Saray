@@ -1,5 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, func
+from sqlalchemy.orm import selectinload
 
 from .models import User, Role
 from .schemas import UserCreate
@@ -7,12 +8,18 @@ from ..auth.security import get_password_hash
 
 
 async def get_user_by_email(db: AsyncSession, email: str) -> User | None:
-    result = await db.execute(select(User).where(User.email == email))
+    result = await db.execute(
+        select(User)
+        .options(selectinload(User.role_obj))
+        .where(User.email == email)
+    )
     return result.scalars().first()
 
 
 async def get_role_by_name(db: AsyncSession, name: str) -> Role | None:
-    result = await db.execute(select(Role).where(Role.name == name))
+    result = await db.execute(
+        select(Role).where(func.lower(Role.name) == name.lower())
+    )
     return result.scalars().first()
 
 
@@ -31,5 +38,4 @@ async def create_user(db: AsyncSession, user: UserCreate) -> User:
 
     db.add(db_user)
     await db.commit()
-    await db.refresh(db_user)
-    return db_user
+    return await get_user_by_email(db, db_user.email)

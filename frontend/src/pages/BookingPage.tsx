@@ -6,7 +6,7 @@ import SeatingMap from '../components/SeatingMap';
 import { Calendar, Users, Clock, MapPin } from 'lucide-react';
 
 const BookingPage: React.FC = () => {
-    const { user } = useAuth();
+    const { user, isLoading } = useAuth();
     const navigate = useNavigate();
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
     const [time, setTime] = useState('18:00');
@@ -19,6 +19,8 @@ const BookingPage: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (isLoading) return;
+
         if (!user) {
             navigate('/login');
             return;
@@ -131,11 +133,7 @@ const BookingPage: React.FC = () => {
 
                             <div className={`saray-status-bubble ${selectedTableId ? 'ready' : 'pending'}`}>
                                 <p className="text-sm font-bold flex items-center gap-2">
-                                    {selectedTableId ? (
-                                        <>✨ Столик выбран!</>
-                                    ) : (
-                                        <>📍 Выберите стол на карте</>
-                                    )}
+                                    {selectedTableId ? 'Столик выбран!' : 'Выберите стол на карте'}
                                 </p>
                                 {selectedTableId && (
                                     <p className="text-[11px] mt-1 opacity-80 uppercase tracking-tighter font-extrabold text-white">

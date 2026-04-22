@@ -20,10 +20,8 @@ interface Table {
 const AdminTables: React.FC = () => {
     const [zones, setZones] = useState<Zone[]>([]);
     const [tables, setTables] = useState<Table[]>([]);
-    const [loading, setLoading] = useState(true);
 
     const fetchData = async () => {
-        setLoading(true);
         try {
             // Assuming endpoints exist
             const [paramsRes, tablesRes] = await Promise.all([
@@ -46,8 +44,6 @@ const AdminTables: React.FC = () => {
                 { id: 3, name: 'Terrace', description: 'Outdoor seating', type: 'TERRACE' }
             ]);
             // setTables([]); 
-        } finally {
-            setLoading(false);
         }
     };
 

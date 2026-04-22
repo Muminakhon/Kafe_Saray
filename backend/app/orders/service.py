@@ -1,6 +1,8 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 from fastapi import HTTPException
+from ..core.websocket import manager
 
 from .models import Order, OrderItem, OrderStatus
 from .schemas import OrderCreate, OrderItemBase
@@ -68,8 +70,24 @@ async def create_order(db: AsyncSession, order_in: OrderCreate, user_id: int) ->
     db_order.total_amount = total
     await db.commit()
     
-    # 4. Refresh with items for the response schema
-    await db.refresh(db_order, attribute_names=["items"])
+    # 4. Refresh with items AND their dishes for the response schema
+    result = await db.execute(
+        select(Order)
+        .options(selectinload(Order.items).selectinload(OrderItem.dish))
+        .where(Order.id == db_order.id)
+    )
+    db_order = result.scalar_one()
+    
+    # Notify admins
+    await manager.broadcast({
+        "type": "NEW_ORDER",
+        "order": {
+            "id": db_order.id,
+            "total_amount": float(db_order.total_amount),
+            "status": db_order.status.value
+        }
+    }, "admin")
+
     return db_order
 
 
@@ -87,16 +105,24 @@ async def update_order_status(db: AsyncSession, order_id: int, new_status: Order
     elif new_status == OrderStatus.CANCELLED:
         await create_notification(db, order.user_id, f"Order #{order.id} was CANCELLED.")
 
+    await db.refresh(order, attribute_names=["items"])
     return order
 
 
 async def get_user_orders(db: AsyncSession, user_id: int):
     result = await db.execute(
-        select(Order).where(Order.user_id == user_id).order_by(Order.created_at.desc())
+        select(Order)
+        .options(selectinload(Order.items).selectinload(OrderItem.dish))
+        .where(Order.user_id == user_id)
+        .order_by(Order.created_at.desc())
     )
     return result.scalars().all()
 
 
 async def get_all_orders(db: AsyncSession):
-    result = await db.execute(select(Order).order_by(Order.created_at.desc()))
+    result = await db.execute(
+        select(Order)
+        .options(selectinload(Order.items).selectinload(OrderItem.dish))
+        .order_by(Order.created_at.desc())
+    )
     return result.scalars().all()

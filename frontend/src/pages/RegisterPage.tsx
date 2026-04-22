@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/client";
+import { useAuth } from "../context/AuthContext";
 
 const RegisterPage: React.FC = () => {
   const [fullName, setFullName] = useState("");
@@ -9,6 +10,7 @@ const RegisterPage: React.FC = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -17,17 +19,26 @@ const RegisterPage: React.FC = () => {
     setSuccess("");
 
     try {
+      // 1. Create account
       await api.post("/auth/register", {
         full_name: fullName,
         email: email,
         password: password,
       });
 
-      setSuccess("Регистрация успешна! Теперь войдите 😊");
+      setSuccess("Регистрация успешна! Входим в систему...");
 
-      setTimeout(() => {
-        navigate("/login");
-      }, 1500);
+      // 2. Login immediately to get token
+      const res = await api.post("/auth/login", new URLSearchParams({
+        username: email,
+        password: password,
+      }), {
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      });
+
+      // 3. Update AuthContext and go Home
+      await login(res.data.access_token);
+      navigate("/");
     } catch (err: any) {
       console.error(err);
       setError(err.response?.data?.detail || "Ошибка регистрации");

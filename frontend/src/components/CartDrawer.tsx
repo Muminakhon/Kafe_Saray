@@ -1,4 +1,5 @@
 import { X, Minus, Plus, Trash2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 interface CartDrawerProps {
@@ -7,6 +8,7 @@ interface CartDrawerProps {
 }
 
 export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
+  const navigate = useNavigate();
   const { items, total, updateQuantity, removeFromCart, clearCart } = useCart();
 
   return (
@@ -20,7 +22,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
       {/* DRAWER */}
       <div className={`cart-drawer ${isOpen ? "open" : ""}`}>
         <div className="cart-drawer-header">
-          <h2>🛒 Корзина</h2>
+          <h2>Корзина</h2>
           <button className="cart-close-btn" onClick={onClose}>
             <X size={22} />
           </button>
@@ -28,7 +30,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
         {items.length === 0 ? (
           <div className="cart-empty">
-            <p>Корзина пустая 😢</p>
+            <p>Корзина пустая</p>
             <span>Добавь блюдо из меню</span>
           </div>
         ) : (
@@ -79,7 +81,13 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               <b>{total} сомони</b>
             </div>
 
-            <button className="cart-checkout-btn">
+            <button
+              className="cart-checkout-btn"
+              onClick={() => {
+                onClose();
+                navigate("/cart");
+              }}
+            >
               Оформить заказ
             </button>
 

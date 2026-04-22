@@ -27,17 +27,13 @@ const statusColors: Record<string, string> = {
 
 const AdminOrders: React.FC = () => {
     const [orders, setOrders] = useState<Order[]>([]);
-    const [loading, setLoading] = useState(true);
 
     const fetchOrders = async () => {
-        setLoading(true);
         try {
-            const res = await api.get<Order[]>('/orders/admin/all'); // Need this endpoint in backend
+            const res = await api.get<Order[]>('/orders/admin/all');
             setOrders(res.data);
         } catch (error) {
             console.error(error);
-        } finally {
-            setLoading(false);
         }
     };
 

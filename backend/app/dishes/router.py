@@ -6,6 +6,13 @@ from ..core.database import get_db
 from ..auth.dependencies import get_current_admin_user
 from . import schemas, crud
 
+try:
+    from fastapi_cache.decorator import cache
+except ImportError:
+    # No-op decorator if library not installed
+    def cache(*args, **kwargs):
+        return lambda func: func
+
 router = APIRouter(prefix="/dishes", tags=["dishes"])
 category_router = APIRouter(prefix="/categories", tags=["categories"])
 
@@ -20,6 +27,7 @@ async def create_category(
 
 
 @category_router.get("/", response_model=List[schemas.CategoryRead])
+@cache(expire=600)
 async def list_categories(db: Annotated[AsyncSession, Depends(get_db)]):
     return await crud.get_categories(db)
 
@@ -34,10 +42,11 @@ async def create_dish(
 
 
 @router.get("/", response_model=schemas.PaginatedDishResponse)
+@cache(expire=600)
 async def list_dishes(
     db: Annotated[AsyncSession, Depends(get_db)],
     page: int = Query(1, ge=1),
-    size: int = Query(10, ge=1, le=100),
+    size: int = Query(10, ge=1, le=1000),
     category_id: Optional[int] = None,
     in_stock: Optional[bool] = None
 ):

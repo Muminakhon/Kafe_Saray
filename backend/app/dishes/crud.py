@@ -1,6 +1,7 @@
 from typing import Optional, Tuple, Sequence
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
+from sqlalchemy.orm import selectinload
 
 from .models import Dish, Category
 from .schemas import DishCreate, DishUpdate, CategoryCreate
@@ -28,7 +29,11 @@ async def create_dish(db: AsyncSession, dish: DishCreate) -> Dish:
 
 
 async def get_dish(db: AsyncSession, dish_id: int) -> Optional[Dish]:
-    result = await db.execute(select(Dish).where(Dish.id == dish_id))
+    result = await db.execute(
+        select(Dish)
+        .options(selectinload(Dish.category))
+        .where(Dish.id == dish_id)
+    )
     return result.scalars().first()
 
 
@@ -39,7 +44,7 @@ async def get_dishes(
     category_id: Optional[int] = None,
     in_stock: Optional[bool] = None
 ) -> Tuple[Sequence[Dish], int]:
-    query = select(Dish)
+    query = select(Dish).options(selectinload(Dish.category))
 
     if category_id:
         query = query.where(Dish.category_id == category_id)

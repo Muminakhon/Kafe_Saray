@@ -6,7 +6,7 @@ import { Plus, Edit, Trash, X } from 'lucide-react';
 const AdminDishes: React.FC = () => {
     const [dishes, setDishes] = useState<Dish[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [page, setPage] = useState(1);
+    const [page] = useState(1);
     const [editingDish, setEditingDish] = useState<Partial<Dish> | null>(null);
 
     const fetchDishes = async () => {

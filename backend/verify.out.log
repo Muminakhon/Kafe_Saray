@@ -1,0 +1,115 @@
+2026-04-18 14:28:05,080 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-04-18 14:28:05,087 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-04-18 14:28:05,095 INFO sqlalchemy.engine.Engine select current_schema()
+2026-04-18 14:28:05,101 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-04-18 14:28:05,109 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-04-18 14:28:05,114 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-04-18 14:28:05,122 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-18 14:28:05,135 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,136 INFO sqlalchemy.engine.Engine [generated in 0.00188s] ('roles', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,150 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,151 INFO sqlalchemy.engine.Engine [cached since 0.01661s ago] ('users', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,153 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,154 INFO sqlalchemy.engine.Engine [cached since 0.01993s ago] ('categories', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,156 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,157 INFO sqlalchemy.engine.Engine [cached since 0.02299s ago] ('dishes', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,159 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,160 INFO sqlalchemy.engine.Engine [cached since 0.02583s ago] ('zones', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,162 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,163 INFO sqlalchemy.engine.Engine [cached since 0.02828s ago] ('tables', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,164 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,165 INFO sqlalchemy.engine.Engine [cached since 0.03085s ago] ('orders', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,166 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,167 INFO sqlalchemy.engine.Engine [cached since 0.03244s ago] ('order_items', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,168 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,168 INFO sqlalchemy.engine.Engine [cached since 0.03381s ago] ('bookings', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,169 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,169 INFO sqlalchemy.engine.Engine [cached since 0.0351s ago] ('chat_sessions', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,170 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,171 INFO sqlalchemy.engine.Engine [cached since 0.03639s ago] ('chat_messages', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,172 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,172 INFO sqlalchemy.engine.Engine [cached since 0.03769s ago] ('ai_action_logs', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,173 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-04-18 14:28:05,173 INFO sqlalchemy.engine.Engine [cached since 0.03903s ago] ('notifications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-04-18 14:28:05,176 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = $1::VARCHAR AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != $2::VARCHAR
+2026-04-18 14:28:05,177 INFO sqlalchemy.engine.Engine [generated in 0.00107s] ('zonetype', 'pg_catalog')
+2026-04-18 14:28:05,182 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = $1::VARCHAR AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != $2::VARCHAR
+2026-04-18 14:28:05,183 INFO sqlalchemy.engine.Engine [cached since 0.007691s ago] ('tabletype', 'pg_catalog')
+2026-04-18 14:28:05,186 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = $1::VARCHAR AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != $2::VARCHAR
+2026-04-18 14:28:05,187 INFO sqlalchemy.engine.Engine [cached since 0.01093s ago] ('tableshape', 'pg_catalog')
+2026-04-18 14:28:05,189 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = $1::VARCHAR AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != $2::VARCHAR
+2026-04-18 14:28:05,190 INFO sqlalchemy.engine.Engine [cached since 0.01432s ago] ('orderstatus', 'pg_catalog')
+2026-04-18 14:28:05,193 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = $1::VARCHAR AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != $2::VARCHAR
+2026-04-18 14:28:05,193 INFO sqlalchemy.engine.Engine [cached since 0.01786s ago] ('bookingstatus', 'pg_catalog')
+2026-04-18 14:28:05,196 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = $1::VARCHAR AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != $2::VARCHAR
+2026-04-18 14:28:05,196 INFO sqlalchemy.engine.Engine [cached since 0.02075s ago] ('chatsender', 'pg_catalog')
+2026-04-18 14:28:05,198 INFO sqlalchemy.engine.Engine COMMIT
+Redis not available, falling back to InMemoryBackend: Error 22 connecting to localhost:6379. 22.
+INFO:     127.0.0.1:7115 - "GET / HTTP/1.1" 200 OK
+2026-04-18 14:28:09,429 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-18 14:28:09,432 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-18 14:28:09,433 INFO sqlalchemy.engine.Engine [generated in 0.00095s] ()
+INFO:     127.0.0.1:7115 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-18 14:28:09,438 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-18 14:28:09,476 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-18 14:28:09,480 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-18 14:28:09,481 INFO sqlalchemy.engine.Engine [generated in 0.00107s] ('verify-40549@example.com',)
+2026-04-18 14:28:09,505 INFO sqlalchemy.engine.Engine SELECT roles.id, roles.name, roles.description 
+FROM roles 
+WHERE lower(roles.name) = $1::VARCHAR
+2026-04-18 14:28:09,506 INFO sqlalchemy.engine.Engine [generated in 0.00104s] ('user',)
+2026-04-18 14:28:09,513 INFO sqlalchemy.engine.Engine INSERT INTO users (email, hashed_password, full_name, phone_number, role_id) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::INTEGER) RETURNING users.id, users.created_at, users.updated_at
+2026-04-18 14:28:09,514 INFO sqlalchemy.engine.Engine [generated in 0.00096s] ('verify-40549@example.com', '$pbkdf2-sha256$29000$U4oRIsQYw3gP4dwbY8y5Vw$24AAoVzH3YFNghmb7bBNxL.vG92Oa7bl4EvfN0Lk8Xc', 'Verify', None, 2)
+2026-04-18 14:28:09,517 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-18 14:28:09,519 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-18 14:28:09,520 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-18 14:28:09,520 INFO sqlalchemy.engine.Engine [cached since 0.04073s ago] ('verify-40549@example.com',)
+2026-04-18 14:28:09,524 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-18 14:28:09,525 INFO sqlalchemy.engine.Engine [generated in 0.00126s] (2,)
+INFO:     127.0.0.1:7115 - "POST /api/auth/register HTTP/1.1" 200 OK
+2026-04-18 14:28:09,529 INFO sqlalchemy.engine.Engine ROLLBACK

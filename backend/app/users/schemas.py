@@ -26,6 +26,7 @@ class UserCreate(UserBase):
 class UserRead(UserBase):
     id: int
     role_id: Optional[int] = None
+    role_name: Optional[str] = None
     created_at: datetime
 
     class Config:

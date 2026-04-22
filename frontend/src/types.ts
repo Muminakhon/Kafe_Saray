@@ -1,9 +1,10 @@
 export interface User {
     id: number;
-    email: str;
+    email: string;
     full_name?: string;
     phone_number?: string;
     role_id?: number;
+    role_name?: UserRole | string;
     created_at: string;
 }
 

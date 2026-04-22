@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import api from '../api/client';
-import { User, Token } from '../types';
+import { User } from '../types';
 
 interface AuthContextType {
     user: User | null;

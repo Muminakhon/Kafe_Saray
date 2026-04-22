@@ -29,3 +29,14 @@ class ChatSessionRead(BaseModel):
 class AiResponse(BaseModel):
     response: str
     session_id: int
+
+
+class AiLogRead(BaseModel):
+    id: int
+    action: str
+    details: Optional[str] = None
+    timestamp: datetime
+    user_id: Optional[int] = None
+
+    class Config:
+        from_attributes = True

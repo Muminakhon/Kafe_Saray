@@ -2,23 +2,31 @@ import React, { useEffect } from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { LayoutDashboard, Utensils, Armchair, ClipboardList, CalendarDays, Bot, LogOut } from 'lucide-react';
+import { useWebSocket } from '../hooks/useWebSocket';
 
 const AdminLayout: React.FC = () => {
     const { user, logout, isLoading } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
+    const { lastMessage } = useWebSocket('/ws/admin');
+
     useEffect(() => {
-        if (!isLoading && (!user || user.role_id !== 2)) { // Assuming 2 is ADMIN, or check role string
-            // Ideally we check if role is 'ADMIN' enum string if backend sends string. 
-            // Types says 'role_id?: number'. The UserRole enum in types.ts is confusing with User interface.
-            // Backend sends `role_id` (int) but we also have `role` enum.
-            // Let's assume for now 2 is ADMIN, or based on previous context.
-            // Let's print user to debug if this was real.
-            // Better: Allow access for now or redirect if not logged in.
+        if (!isLoading && (!user || user.role_name !== 'ADMIN')) {
             if (!user) navigate('/login');
+            else navigate('/');
         }
     }, [user, isLoading, navigate]);
+
+    useEffect(() => {
+        if (lastMessage) {
+            if (lastMessage.type === 'NEW_BOOKING') {
+                alert(`New Booking! Table #${lastMessage.booking.table_id} at ${lastMessage.booking.booking_time}`);
+            } else if (lastMessage.type === 'NEW_ORDER') {
+                alert(`New Order! Order #${lastMessage.order.id} for ${lastMessage.order.total_amount} сомони`);
+            }
+        }
+    }, [lastMessage]);
 
     if (isLoading) return <div>Loading...</div>;
 

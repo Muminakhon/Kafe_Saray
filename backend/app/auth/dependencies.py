@@ -44,7 +44,8 @@ async def get_current_active_user(current_user: Annotated[User, Depends(get_curr
 
 
 async def get_current_admin_user(current_user: Annotated[User, Depends(get_current_user)]) -> User:
-    if not current_user.role_obj or current_user.role_obj.name != "ADMIN":
+    role_name = current_user.role_obj.name.upper() if current_user.role_obj and current_user.role_obj.name else None
+    if role_name != "ADMIN":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Not enough privileges"

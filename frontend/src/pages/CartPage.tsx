@@ -15,15 +15,18 @@ import {
 
 const CartPage: React.FC = () => {
   const { items, removeFromCart, updateQuantity, clearCart, total } = useCart();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
   const [showOrderModal, setShowOrderModal] = useState(false);
+  const [lastOrder, setLastOrder] = useState<any>(null);
 
   const restaurantPhone = "+992934447730"; // <-- сюда номер ресторана
 
   const handleCheckout = async () => {
+    if (isLoading) return; // Wait for auth to finish
+
     if (!user) {
       navigate("/login");
       return;
@@ -40,16 +43,15 @@ const CartPage: React.FC = () => {
       };
 
       // Corrected API path: baseURL already includes /api
-      await api.post("/orders/", orderData);
+      const response = await api.post("/orders/", orderData);
+      setLastOrder(response.data);
 
       clearCart();
-
-      // не alert, а красивее через модалку
       setShowOrderModal(true);
     } catch (error: any) {
       console.error(error);
-      const message = error.response?.data?.detail || "Ошибка оформления заказа";
-      alert(`❌ ${message}`);
+      const message = error.response?.data?.detail || "Ошибка оформления заказа. Пожалуйста, попробуйте очистить корзину и добавить товары снова.";
+      alert(`${message}`);
     } finally {
       setLoading(false);
     }
@@ -68,7 +70,7 @@ const CartPage: React.FC = () => {
           </h1>
 
           <div className="cart-empty">
-            <p>Корзина пока пустая 😔</p>
+            <p>Корзина пока пустая</p>
 
             <button className="btn-gold" onClick={() => navigate("/menu")}>
               Перейти в меню
@@ -190,7 +192,7 @@ const CartPage: React.FC = () => {
         <div className="order-modal-backdrop">
           <div className="order-modal">
             <div className="order-modal-header">
-              <h2>Заказ принят 🎉</h2>
+              <h2>Заказ принят</h2>
 
               <button
                 className="order-modal-close"
@@ -200,9 +202,49 @@ const CartPage: React.FC = () => {
               </button>
             </div>
 
-            <p className="order-modal-text">
-              Ваш заказ успешно оформлен 💛
-              Теперь вы можете сразу позвонить в ресторан, чтобы подтвердить его.
+            <div className="order-receipt">
+              <div className="saray-receipt-top">
+                <div className="saray-brand">SARAY CAFE</div>
+                <div className="saray-tagline">Добро пожаловать</div>
+                <div className="saray-date">{new Date().toLocaleString('ru-RU')}</div>
+                
+                <div className="saray-receipt-header">
+                  <span className="saray-receipt-label">ЗАКАЗ №</span>
+                  <span className="saray-receipt-id">{lastOrder?.id}</span>
+                </div>
+              </div>
+              
+              <div className="saray-receipt-divider-bold"></div>
+              
+              <div className="saray-receipt-items">
+                {lastOrder?.items?.map((item: any, idx: number) => (
+                  <div key={idx} className="saray-receipt-item">
+                    <div className="saray-item-main">
+                      <span className="saray-item-name">{item.dish_name || 'Блюдо'}</span>
+                    </div>
+                    <div className="saray-item-details">
+                      <span className="saray-item-qty">{item.quantity} шт x {item.unit_price}</span>
+                      <span className="saray-item-subtotal">{item.unit_price * item.quantity} TJS</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="saray-receipt-divider-bold"></div>
+              
+              <div className="saray-receipt-footer">
+                <span className="saray-footer-label">ИТОГО К ОПЛАТЕ:</span>
+                <span className="saray-receipt-total">{lastOrder?.total_amount} TJS</span>
+              </div>
+              
+              <div className="saray-receipt-thanks">
+                Приятного аппетита!
+              </div>
+            </div>
+
+            <p className="order-modal-text text-center mt-4">
+              Ваш заказ успешно оформлен.
+              Позвоните администратору и сообщите номер вашего заказа для подтверждения.
             </p>
 
             <div className="order-modal-actions">

@@ -6,6 +6,7 @@ interface Booking {
     id: number;
     user_id: number;
     table_id: number;
+    table_number?: string;
     booking_time: string;
     guest_count: number;
     status: string;
@@ -18,7 +19,7 @@ const AdminBookings: React.FC = () => {
 
     const fetchBookings = async () => {
         try {
-            const res = await api.get<Booking[]>('/bookings/admin/all'); // Need this endpoint
+            const res = await api.get<Booking[]>('/bookings/all');
             setBookings(res.data);
         } catch (error) {
             console.error(error);
@@ -30,14 +31,18 @@ const AdminBookings: React.FC = () => {
     }, []);
 
     const updateStatus = async (id: number, status: string) => {
-        if (confirm(`Set booking #${id} to ${status}?`)) {
+        const actionText = status === 'CONFIRMED' ? 'подтвердить' : 'отменить';
+        if (confirm(`Вы уверены, что хотите ${actionText} бронь #${id}?`)) {
             try {
-                // Assuming status endpoint exists
-                await api.patch(`/bookings/${id}/status`, { status });
+                const endpoint = status === 'CONFIRMED' 
+                    ? `/bookings/${id}/confirm` 
+                    : `/bookings/${id}/cancel`;
+                
+                await api.post(endpoint);
                 fetchBookings();
             } catch (error) {
                 console.error(error);
-                alert("Failed to update booking");
+                alert("Ошибка при обновлении статуса");
             }
         }
     };
@@ -70,7 +75,7 @@ const AdminBookings: React.FC = () => {
                                 <td className="p-4">#{booking.id}</td>
                                 <td className="p-4">{booking.user?.email || booking.user_id}</td>
                                 <td className="p-4">{new Date(booking.booking_time).toLocaleString()}</td>
-                                <td className="p-4">Table {booking.table_id} ({booking.guest_count}p)</td>
+                                <td className="p-4">Table {booking.table_number || booking.table_id} ({booking.guest_count}p)</td>
                                 <td className="p-4">
                                     <span className={`px-2 py-1 rounded text-xs ${booking.status === 'CONFIRMED' ? 'bg-green-100 text-green-700' :
                                             booking.status === 'CANCELLED' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700'
