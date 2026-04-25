@@ -141,3 +141,826 @@ INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_s
 FROM site_settings
 INFO:sqlalchemy.engine.Engine:[cached since 532.3s ago] ()
 INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 593.8s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 593.8s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 593.9s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 611.2s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 615.2s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 627.2s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 627.2s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes 
+WHERE dishes.is_available = true) AS anon_1
+INFO:sqlalchemy.engine.Engine:[generated in 0.00074s] ()
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+INFO:sqlalchemy.engine.Engine:[generated in 0.00165s] ()
+INFO:sqlalchemy.engine.Engine:SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.is_available = true 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+INFO:sqlalchemy.engine.Engine:[generated in 0.00089s] (200, 0)
+INFO:sqlalchemy.engine.Engine:SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00079s] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00073s] (1, 2, 3, 4, 5, 6, 8, 12, 13, 16, 23, 25)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes 
+WHERE dishes.is_available = true) AS anon_1
+INFO:sqlalchemy.engine.Engine:[cached since 0.6125s ago] ()
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+INFO:sqlalchemy.engine.Engine:[cached since 0.6111s ago] ()
+INFO:sqlalchemy.engine.Engine:SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.is_available = true 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+INFO:sqlalchemy.engine.Engine:[generated in 0.00074s] (200, 0)
+INFO:sqlalchemy.engine.Engine:SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 0.6067s ago] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 0.604s ago] (1, 2, 3, 4, 5, 6, 8, 12, 13, 16, 23, 25)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 653.2s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 653.2s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 754.8s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[generated in 0.00059s] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id, roles.name, roles.description 
+FROM roles 
+WHERE lower(roles.name) = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[generated in 0.00073s] ('user',)
+INFO:sqlalchemy.engine.Engine:INSERT INTO users (email, hashed_password, full_name, phone_number, role_id) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::INTEGER) RETURNING users.id, users.created_at, users.updated_at
+INFO:sqlalchemy.engine.Engine:[generated in 0.00085s] ('12234@gmail.com', '$pbkdf2-sha256$29000$Q.j9/39PSSmFcG4NAYAwZg$tyIgHRZeS7M59kyCD39SWCIgrkP5P9yQzUL0OsiEEyU', 'Муминахон', None, 2)
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 0.02798s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00043s] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 0.0744s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 0.04518s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 0.1191s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 0.09018s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 0.1812s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 847.1s ago] ()
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 0.1578s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:     127.0.0.1:2834 - "WebSocket /ws/ai/chat?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjIzNEBnbWFpbC5jb20iLCJleHAiOjE3NzY4NDA3Mzd9.z1W9yp9_NA4I3amf4LntE3aGnribhEDA-9tEodpaq6U" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 3.184s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 3.155s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:     127.0.0.1:2843 - "WebSocket /ws/ai/chat?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjIzNEBnbWFpbC5jb20iLCJleHAiOjE3NzY4NDA3Mzd9.z1W9yp9_NA4I3amf4LntE3aGnribhEDA-9tEodpaq6U" [accepted]
+INFO:     connection open
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 5.355s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 5.328s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:     127.0.0.1:2852 - "WebSocket /ws/ai/chat?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjIzNEBnbWFpbC5jb20iLCJleHAiOjE3NzY4NDA3Mzd9.z1W9yp9_NA4I3amf4LntE3aGnribhEDA-9tEodpaq6U" [accepted]
+INFO:     connection open
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 8.846s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 8.816s ago] (2,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO orders (user_id, table_id, booking_id, total_amount, status, created_at, updated_at) VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), $5::orderstatus, $6::TIMESTAMP WITH TIME ZONE, $7::TIMESTAMP WITH TIME ZONE) RETURNING orders.id
+INFO:sqlalchemy.engine.Engine:[generated in 0.00071s] (13, None, None, 0.0, 'CREATED', datetime.datetime(2026, 4, 22, 6, 22, 26, 156549), datetime.datetime(2026, 4, 22, 6, 22, 26, 156552))
+INFO:sqlalchemy.engine.Engine:SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.id = $1::INTEGER
+INFO:sqlalchemy.engine.Engine:[generated in 0.00097s] (603,)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 205.8s ago] (8,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO order_items (order_id, dish_id, quantity, unit_price) VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2)) RETURNING order_items.id
+INFO:sqlalchemy.engine.Engine:[generated in 0.00139s] (28, 603, 1, Decimal('38.00'))
+INFO:sqlalchemy.engine.Engine:SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.id = $1::INTEGER
+INFO:sqlalchemy.engine.Engine:[cached since 0.01281s ago] (901,)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 205.8s ago] (13,)
+INFO:sqlalchemy.engine.Engine:UPDATE orders SET total_amount=$1::NUMERIC(10, 2), updated_at=$2::TIMESTAMP WITH TIME ZONE WHERE orders.id = $3::INTEGER
+INFO:sqlalchemy.engine.Engine:[generated in 0.00064s] (40.0, datetime.datetime(2026, 4, 22, 6, 22, 26, 189566), 28)
+INFO:sqlalchemy.engine.Engine:INSERT INTO order_items (order_id, dish_id, quantity, unit_price) VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2)) RETURNING order_items.id
+INFO:sqlalchemy.engine.Engine:[cached since 0.01302s ago] (28, 901, 1, Decimal('2.00'))
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT orders.id, orders.user_id, orders.table_id, orders.booking_id, orders.total_amount, orders.status, orders.created_at, orders.updated_at 
+FROM orders 
+WHERE orders.id = $1::INTEGER
+INFO:sqlalchemy.engine.Engine:[generated in 0.00047s] (28,)
+INFO:sqlalchemy.engine.Engine:SELECT order_items.order_id AS order_items_order_id, order_items.id AS order_items_id, order_items.dish_id AS order_items_dish_id, order_items.quantity AS order_items_quantity, order_items.unit_price AS order_items_unit_price 
+FROM order_items 
+WHERE order_items.order_id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00092s] (28,)
+INFO:sqlalchemy.engine.Engine:SELECT dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available, dishes.category_id AS dishes_category_id 
+FROM dishes 
+WHERE dishes.id IN ($1::INTEGER, $2::INTEGER)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00074s] (603, 901)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:     connection closed
+INFO:     connection closed
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 138.4s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 138.4s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 989.4s ago] ()
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 142.5s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 142.5s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:     127.0.0.1:3035 - "WebSocket /ws/ai/chat?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjIzNEBnbWFpbC5jb20iLCJleHAiOjE3NzY4NDA3Mzd9.z1W9yp9_NA4I3amf4LntE3aGnribhEDA-9tEodpaq6U" [accepted]
+INFO:     connection open
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 145.5s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 145.5s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:     127.0.0.1:3040 - "WebSocket /ws/ai/chat?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjIzNEBnbWFpbC5jb20iLCJleHAiOjE3NzY4NDA3Mzd9.z1W9yp9_NA4I3amf4LntE3aGnribhEDA-9tEodpaq6U" [accepted]
+INFO:     connection open
+INFO:ai_ws:Fetching fresh AI context from database...
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+INFO:sqlalchemy.engine.Engine:[cached since 352.4s ago] ()
+INFO:sqlalchemy.engine.Engine:SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 352.4s ago] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+INFO:sqlalchemy.engine.Engine:SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes) AS anon_1
+INFO:sqlalchemy.engine.Engine:[generated in 0.00071s] ()
+INFO:sqlalchemy.engine.Engine:SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+INFO:sqlalchemy.engine.Engine:[generated in 0.00057s] (100, 0)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 352.4s ago] (1, 2, 3, 5, 6, 8, 12, 13, 23)
+INFO:sqlalchemy.engine.Engine:SELECT tables.id, tables.number, tables.capacity, tables.zone_id, tables.is_active, tables.x, tables.y, tables.width, tables.height, tables.type, tables.shape 
+FROM tables
+INFO:sqlalchemy.engine.Engine:[generated in 0.00046s] ()
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings ORDER BY bookings.booking_time DESC
+INFO:sqlalchemy.engine.Engine:[generated in 0.00062s] ()
+INFO:sqlalchemy.engine.Engine:SELECT tables.id AS tables_id, tables.number AS tables_number, tables.capacity AS tables_capacity, tables.zone_id AS tables_zone_id, tables.is_active AS tables_is_active, tables.x AS tables_x, tables.y AS tables_y, tables.width AS tables_width, tables.height AS tables_height, tables.type AS tables_type, tables.shape AS tables_shape 
+FROM tables 
+WHERE tables.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00038s] (93,)
+INFO:ai_ws:Context fetched: 17 cats, 100 dishes, 55 tables
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:sqlalchemy.engine.Engine:SELECT chat_sessions.id, chat_sessions.user_id, chat_sessions.created_at 
+FROM chat_sessions 
+WHERE chat_sessions.user_id = $1::INTEGER ORDER BY chat_sessions.created_at DESC 
+ LIMIT $2::INTEGER
+INFO:sqlalchemy.engine.Engine:[generated in 0.00119s] (13, 1)
+INFO:sqlalchemy.engine.Engine:INSERT INTO chat_sessions (user_id, created_at) VALUES ($1::INTEGER, $2::TIMESTAMP WITH TIME ZONE) RETURNING chat_sessions.id
+INFO:sqlalchemy.engine.Engine:[generated in 0.00102s] (13, datetime.datetime(2026, 4, 22, 6, 24, 54, 525914))
+INFO:sqlalchemy.engine.Engine:INSERT INTO chat_messages (session_id, sender, content, created_at) SELECT p0::INTEGER, p1::chatsender, p2::VARCHAR, p3::TIMESTAMP WITH TIME ZONE FROM (VALUES ($1::INTEGER, $2::chatsender, $3::VARCHAR, $4::TIMESTAMP WITH TIME ZONE, 0), ($5::INTEGER, $6::chatsender, $7::VARCHAR, $8::TIMESTAMP WITH TIME ZONE, 1)) AS imp_sen(p0, p1, p2, p3, sen_counter) ORDER BY sen_counter RETURNING chat_messages.id, chat_messages.id AS id__1
+INFO:sqlalchemy.engine.Engine:[generated in 0.00009s (insertmanyvalues) 1/1 (ordered)] (4, 'USER', 'Привет', datetime.datetime(2026, 4, 22, 6, 24, 54, 530058), 4, 'AI', 'Здравствуйте! Добро пожаловать в кафе Saray, расположенное в 20-м микрорайоне, 78, Худжанд. Мы рады приветствовать вас у нас. На данный момент времени - 06:24, 22 апреля. Что я могу вам предложить? Хотите забронировать столик или узнать наше меню?', datetime.datetime(2026, 4, 22, 6, 24, 54, 530060))
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:ai_ws:Using cached AI context
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT tables.id, tables.number, tables.capacity, tables.zone_id, tables.is_active, tables.x, tables.y, tables.width, tables.height, tables.type, tables.shape 
+FROM tables
+INFO:sqlalchemy.engine.Engine:[cached since 14.26s ago] ()
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[generated in 0.00076s] (61, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.007507s ago] (62, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.009216s ago] (63, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.01093s ago] (64, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.01267s ago] (65, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.01452s ago] (66, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.01626s ago] (67, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.01806s ago] (68, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.01971s ago] (69, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.02141s ago] (70, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.02364s ago] (71, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.02526s ago] (72, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.02697s ago] (73, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.02867s ago] (74, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.03045s ago] (75, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.03223s ago] (76, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.03394s ago] (77, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.03561s ago] (78, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.03725s ago] (79, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.0389s ago] (80, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04046s ago] (81, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04199s ago] (82, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04314s ago] (83, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04439s ago] (84, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04562s ago] (85, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04657s ago] (86, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04751s ago] (87, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04844s ago] (88, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.04962s ago] (89, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05092s ago] (90, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05207s ago] (91, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05302s ago] (92, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05396s ago] (93, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05494s ago] (94, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05582s ago] (95, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05673s ago] (96, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05765s ago] (97, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05874s ago] (98, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.05975s ago] (99, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.06117s ago] (100, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.06222s ago] (101, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.06327s ago] (102, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.06429s ago] (103, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.06539s ago] (104, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.06643s ago] (105, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.06746s ago] (106, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.06853s ago] (107, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.0695s ago] (108, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.07051s ago] (109, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.07149s ago] (110, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.07252s ago] (111, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.07343s ago] (112, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.07442s ago] (113, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.07538s ago] (114, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:sqlalchemy.engine.Engine:SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+INFO:sqlalchemy.engine.Engine:[cached since 0.07633s ago] (115, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+INFO:httpx:HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:sqlalchemy.engine.Engine:SELECT chat_sessions.id, chat_sessions.user_id, chat_sessions.created_at 
+FROM chat_sessions 
+WHERE chat_sessions.user_id = $1::INTEGER ORDER BY chat_sessions.created_at DESC 
+ LIMIT $2::INTEGER
+INFO:sqlalchemy.engine.Engine:[cached since 13.92s ago] (13, 1)
+INFO:sqlalchemy.engine.Engine:SELECT chat_messages.session_id AS chat_messages_session_id, chat_messages.id AS chat_messages_id, chat_messages.sender AS chat_messages_sender, chat_messages.content AS chat_messages_content, chat_messages.created_at AS chat_messages_created_at 
+FROM chat_messages 
+WHERE chat_messages.session_id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[generated in 0.00074s] (4,)
+INFO:sqlalchemy.engine.Engine:INSERT INTO chat_messages (session_id, sender, content, created_at) SELECT p0::INTEGER, p1::chatsender, p2::VARCHAR, p3::TIMESTAMP WITH TIME ZONE FROM (VALUES ($1::INTEGER, $2::chatsender, $3::VARCHAR, $4::TIMESTAMP WITH TIME ZONE, 0), ($5::INTEGER, $6::chatsender, $7::VARCHAR, $8::TIMESTAMP WITH TIME ZONE, 1)) AS imp_sen(p0, p1, p2, p3, sen_counter) ORDER BY sen_counter RETURNING chat_messages.id, chat_messages.id AS id__1
+INFO:sqlalchemy.engine.Engine:[cached since 13.92s ago (insertmanyvalues) 1/1 (ordered)] (4, 'USER', 'Закажи мне завтрак сарай', datetime.datetime(2026, 4, 22, 6, 25, 8, 450287), 4, 'AI', 'Доброе утро! На 7:00 у нас есть свободные столы. Я могу предложить стол №30, это классический столик на 4 человека. Хотите ли вы занять его?\n\nДалее ... (172 characters truncated) ... а, сыр, хлеб, чай и сок - 250 сом.\n* Завтрак "Вегетарианский" - омлет, сыр, хлеб, чай и сок - 200 сом.\n\nКакой вариант вам больше всего понравился?', datetime.datetime(2026, 4, 22, 6, 25, 8, 450289))
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:     connection closed
+INFO:     connection closed
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1128s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 280.6s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 280.6s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 280.7s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 280.7s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:     127.0.0.1:8279 - "WebSocket /ws/ai/chat?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjIzNEBnbWFpbC5jb20iLCJleHAiOjE3NzY4NDA3Mzd9.z1W9yp9_NA4I3amf4LntE3aGnribhEDA-9tEodpaq6U" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1161s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1161s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1176s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1176s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1223s ago] ()
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 376.2s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 376.2s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+INFO:sqlalchemy.engine.Engine:[cached since 376.3s ago] ('12234@gmail.com',)
+INFO:sqlalchemy.engine.Engine:SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 376.2s ago] (2,)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:     127.0.0.1:24149 - "WebSocket /ws/ai/chat?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjIzNEBnbWFpbC5jb20iLCJleHAiOjE3NzY4NDA3Mzd9.z1W9yp9_NA4I3amf4LntE3aGnribhEDA-9tEodpaq6U" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1383s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1405s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1406s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1434s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1503s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1528s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1569s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1569s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1570s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1570s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1596s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1644s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1644s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1658s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1659s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1850s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1851s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1937s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1937s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 1950s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes 
+WHERE dishes.is_available = true) AS anon_1
+INFO:sqlalchemy.engine.Engine:[cached since 1313s ago] ()
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+INFO:sqlalchemy.engine.Engine:[cached since 1313s ago] ()
+INFO:sqlalchemy.engine.Engine:SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.is_available = true 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+INFO:sqlalchemy.engine.Engine:[cached since 1313s ago] (200, 0)
+INFO:sqlalchemy.engine.Engine:SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 1313s ago] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 1313s ago] (1, 2, 3, 4, 5, 6, 8, 12, 13, 16, 23, 25)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 2003s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 2168s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 2168s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 2177s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 2178s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 3046s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 3050s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+INFO:sqlalchemy.engine.Engine:[cached since 3085s ago] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+INFO:sqlalchemy.engine.Engine:[cached since 2458s ago] ()
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes 
+WHERE dishes.is_available = true) AS anon_1
+INFO:sqlalchemy.engine.Engine:[cached since 2458s ago] ()
+INFO:sqlalchemy.engine.Engine:SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 2458s ago] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+INFO:sqlalchemy.engine.Engine:SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.is_available = true 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+INFO:sqlalchemy.engine.Engine:[cached since 2457s ago] (200, 0)
+INFO:sqlalchemy.engine.Engine:ROLLBACK
+INFO:sqlalchemy.engine.Engine:SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER)
+INFO:sqlalchemy.engine.Engine:[cached since 2458s ago] (1, 2, 3, 4, 5, 6, 8, 12, 13, 16, 23, 25)
+INFO:sqlalchemy.engine.Engine:ROLLBACK

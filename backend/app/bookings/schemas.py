@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
 from datetime import datetime
 from .models import BookingStatus
@@ -7,8 +7,8 @@ from .models import BookingStatus
 class BookingBase(BaseModel):
     table_id: int
     booking_time: datetime
-    guest_count: int
-    duration_minutes: int = 120
+    guest_count: int = Field(..., ge=1)
+    duration_minutes: int = Field(default=120, gt=0)
     notes: Optional[str] = None
 
 

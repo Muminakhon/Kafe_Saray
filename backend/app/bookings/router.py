@@ -6,6 +6,7 @@ from ..core.database import get_db
 from ..auth.dependencies import get_current_active_user, get_current_admin_user
 from . import schemas, service, models
 from ..notifications.service import create_notification
+from ..core.websocket import manager
 
 router = APIRouter(prefix="/bookings", tags=["bookings"])
 
@@ -67,4 +68,13 @@ async def cancel_booking(
 
     booking.status = models.BookingStatus.CANCELLED
     await db.commit()
+
+    await manager.broadcast({
+        "type": "TABLE_STATUS_CHANGED",
+        "table_id": booking.table_id,
+        "status": "FREE",
+        "booking_time": str(booking.booking_time),
+        "duration_minutes": booking.duration_minutes
+    }, "tables")
+
     return {"status": "cancelled"}

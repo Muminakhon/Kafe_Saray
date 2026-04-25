@@ -44,7 +44,11 @@ async def get_dishes(
     category_id: Optional[int] = None,
     in_stock: Optional[bool] = None
 ) -> Tuple[Sequence[Dish], int]:
-    query = select(Dish).options(selectinload(Dish.category))
+    query = (
+        select(Dish)
+        .options(selectinload(Dish.category))
+        .where(Dish.price.is_not(None))
+    )
 
     if category_id:
         query = query.where(Dish.category_id == category_id)
@@ -55,7 +59,7 @@ async def get_dishes(
     total_result = await db.execute(count_query)
     total = total_result.scalar_one()
 
-    query = query.offset(skip).limit(limit)
+    query = query.order_by(Dish.image_url.is_(None), Dish.id).offset(skip).limit(limit)
     result = await db.execute(query)
     items = result.scalars().all()
 

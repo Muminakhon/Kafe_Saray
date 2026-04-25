@@ -27,10 +27,16 @@ async def create_table(db: AsyncSession, table: TableCreate) -> Table:
     return db_obj
 
 
-async def get_tables(db: AsyncSession, zone_id: Optional[int] = None) -> Sequence[Table]:
+async def get_tables(
+    db: AsyncSession,
+    zone_id: Optional[int] = None,
+    active_only: bool = False
+) -> Sequence[Table]:
     query = select(Table)
     if zone_id:
         query = query.where(Table.zone_id == zone_id)
+    if active_only:
+        query = query.where(Table.is_active.is_(True))
 
     result = await db.execute(query)
     return result.scalars().all()

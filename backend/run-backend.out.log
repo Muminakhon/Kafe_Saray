@@ -149,3 +149,879 @@ FROM site_settings
 2026-04-22 11:17:02,706 INFO sqlalchemy.engine.Engine [cached since 532.3s ago] ()
 INFO:     127.0.0.1:27558 - "GET /api/settings/ HTTP/1.1" 200 OK
 2026-04-22 11:17:02,708 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:18:04,158 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:18:04,160 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:18:04,160 INFO sqlalchemy.engine.Engine [cached since 593.8s ago] ()
+INFO:     127.0.0.1:27643 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:18:04,162 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:18:04,216 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:18:04,217 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:18:04,217 INFO sqlalchemy.engine.Engine [cached since 593.8s ago] ()
+INFO:     127.0.0.1:27646 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:18:04,220 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:18:04,264 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:18:04,265 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:18:04,265 INFO sqlalchemy.engine.Engine [cached since 593.9s ago] ()
+INFO:     127.0.0.1:27647 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:18:04,268 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:18:21,550 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:18:21,552 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:18:21,553 INFO sqlalchemy.engine.Engine [cached since 611.2s ago] ()
+INFO:     127.0.0.1:27675 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:18:21,556 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:18:25,566 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:18:25,568 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:18:25,569 INFO sqlalchemy.engine.Engine [cached since 615.2s ago] ()
+INFO:     127.0.0.1:27680 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:18:25,571 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:18:37,594 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:18:37,596 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:18:37,597 INFO sqlalchemy.engine.Engine [cached since 627.2s ago] ()
+INFO:     127.0.0.1:40460 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:18:37,599 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:18:37,605 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:18:37,605 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:18:37,606 INFO sqlalchemy.engine.Engine [cached since 627.2s ago] ()
+INFO:     127.0.0.1:40461 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:18:37,608 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:19:00,310 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:19:00,323 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes 
+WHERE dishes.is_available = true) AS anon_1
+2026-04-22 11:19:00,324 INFO sqlalchemy.engine.Engine [generated in 0.00074s] ()
+2026-04-22 11:19:00,326 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:19:00,328 INFO sqlalchemy.engine.Engine SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+2026-04-22 11:19:00,329 INFO sqlalchemy.engine.Engine [generated in 0.00165s] ()
+2026-04-22 11:19:00,335 INFO sqlalchemy.engine.Engine SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.is_available = true 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+2026-04-22 11:19:00,335 INFO sqlalchemy.engine.Engine [generated in 0.00089s] (200, 0)
+2026-04-22 11:19:00,338 INFO sqlalchemy.engine.Engine SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+2026-04-22 11:19:00,339 INFO sqlalchemy.engine.Engine [generated in 0.00079s] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+2026-04-22 11:19:00,346 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER)
+2026-04-22 11:19:00,347 INFO sqlalchemy.engine.Engine [generated in 0.00073s] (1, 2, 3, 4, 5, 6, 8, 12, 13, 16, 23, 25)
+INFO:     127.0.0.1:14845 - "GET /api/categories/ HTTP/1.1" 200 OK
+2026-04-22 11:19:00,357 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:14844 - "GET /api/dishes/?size=200&in_stock=true HTTP/1.1" 200 OK
+2026-04-22 11:19:00,371 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:19:00,925 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:19:00,935 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes 
+WHERE dishes.is_available = true) AS anon_1
+2026-04-22 11:19:00,936 INFO sqlalchemy.engine.Engine [cached since 0.6125s ago] ()
+2026-04-22 11:19:00,938 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:19:00,938 INFO sqlalchemy.engine.Engine SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+2026-04-22 11:19:00,939 INFO sqlalchemy.engine.Engine [cached since 0.6111s ago] ()
+2026-04-22 11:19:00,942 INFO sqlalchemy.engine.Engine SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.is_available = true 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+2026-04-22 11:19:00,943 INFO sqlalchemy.engine.Engine [generated in 0.00074s] (200, 0)
+2026-04-22 11:19:00,944 INFO sqlalchemy.engine.Engine SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+2026-04-22 11:19:00,945 INFO sqlalchemy.engine.Engine [cached since 0.6067s ago] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+2026-04-22 11:19:00,949 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER)
+2026-04-22 11:19:00,950 INFO sqlalchemy.engine.Engine [cached since 0.604s ago] (1, 2, 3, 4, 5, 6, 8, 12, 13, 16, 23, 25)
+INFO:     127.0.0.1:14847 - "GET /api/categories/ HTTP/1.1" 200 OK
+2026-04-22 11:19:00,958 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:14846 - "GET /api/dishes/?size=200&in_stock=true HTTP/1.1" 200 OK
+2026-04-22 11:19:00,968 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:19:03,543 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:19:03,544 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:19:03,545 INFO sqlalchemy.engine.Engine [cached since 653.2s ago] ()
+INFO:     127.0.0.1:58151 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:19:03,547 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:19:03,553 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:19:03,554 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:19:03,555 INFO sqlalchemy.engine.Engine [cached since 653.2s ago] ()
+INFO:     127.0.0.1:58152 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:19:03,558 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:20:45,204 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:20:45,213 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:20:45,214 INFO sqlalchemy.engine.Engine [cached since 754.8s ago] ()
+INFO:     127.0.0.1:36596 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:20:45,216 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:22:17,293 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:17,306 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:22:17,306 INFO sqlalchemy.engine.Engine [generated in 0.00059s] ('12234@gmail.com',)
+2026-04-22 11:22:17,322 INFO sqlalchemy.engine.Engine SELECT roles.id, roles.name, roles.description 
+FROM roles 
+WHERE lower(roles.name) = $1::VARCHAR
+2026-04-22 11:22:17,323 INFO sqlalchemy.engine.Engine [generated in 0.00073s] ('user',)
+2026-04-22 11:22:17,328 INFO sqlalchemy.engine.Engine INSERT INTO users (email, hashed_password, full_name, phone_number, role_id) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::INTEGER) RETURNING users.id, users.created_at, users.updated_at
+2026-04-22 11:22:17,328 INFO sqlalchemy.engine.Engine [generated in 0.00085s] ('12234@gmail.com', '$pbkdf2-sha256$29000$Q.j9/39PSSmFcG4NAYAwZg$tyIgHRZeS7M59kyCD39SWCIgrkP5P9yQzUL0OsiEEyU', 'Муминахон', None, 2)
+2026-04-22 11:22:17,330 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-22 11:22:17,332 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:17,333 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:22:17,334 INFO sqlalchemy.engine.Engine [cached since 0.02798s ago] ('12234@gmail.com',)
+2026-04-22 11:22:17,337 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:22:17,338 INFO sqlalchemy.engine.Engine [generated in 0.00043s] (2,)
+INFO:     127.0.0.1:2831 - "POST /api/auth/register HTTP/1.1" 200 OK
+2026-04-22 11:22:17,341 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:22:17,378 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:17,379 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:22:17,380 INFO sqlalchemy.engine.Engine [cached since 0.0744s ago] ('12234@gmail.com',)
+2026-04-22 11:22:17,382 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:22:17,383 INFO sqlalchemy.engine.Engine [cached since 0.04518s ago] (2,)
+INFO:     127.0.0.1:2832 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-04-22 11:22:17,400 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:22:17,423 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:17,424 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:22:17,425 INFO sqlalchemy.engine.Engine [cached since 0.1191s ago] ('12234@gmail.com',)
+2026-04-22 11:22:17,427 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:22:17,427 INFO sqlalchemy.engine.Engine [cached since 0.09018s ago] (2,)
+INFO:     127.0.0.1:2833 - "GET /api/users/me HTTP/1.1" 200 OK
+2026-04-22 11:22:17,430 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:22:17,483 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:17,485 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:22:17,487 INFO sqlalchemy.engine.Engine [cached since 0.1812s ago] ('12234@gmail.com',)
+2026-04-22 11:22:17,489 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:17,491 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:22:17,492 INFO sqlalchemy.engine.Engine [cached since 847.1s ago] ()
+2026-04-22 11:22:17,494 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:22:17,495 INFO sqlalchemy.engine.Engine [cached since 0.1578s ago] (2,)
+INFO:     127.0.0.1:2835 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:22:17,497 INFO sqlalchemy.engine.Engine ROLLBACK
+AI WS: User 12234@gmail.com connected
+2026-04-22 11:22:17,498 INFO sqlalchemy.engine.Engine ROLLBACK
+AI WS: Disconnected
+2026-04-22 11:22:20,485 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:20,488 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:22:20,489 INFO sqlalchemy.engine.Engine [cached since 3.184s ago] ('12234@gmail.com',)
+2026-04-22 11:22:20,492 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:22:20,493 INFO sqlalchemy.engine.Engine [cached since 3.155s ago] (2,)
+AI WS: User 12234@gmail.com connected
+2026-04-22 11:22:20,494 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:22:22,649 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:22,660 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:22:22,661 INFO sqlalchemy.engine.Engine [cached since 5.355s ago] ('12234@gmail.com',)
+2026-04-22 11:22:22,665 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:22:22,666 INFO sqlalchemy.engine.Engine [cached since 5.328s ago] (2,)
+AI WS: User 12234@gmail.com connected
+2026-04-22 11:22:22,668 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:22:26,141 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:26,151 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:22:26,151 INFO sqlalchemy.engine.Engine [cached since 8.846s ago] ('12234@gmail.com',)
+2026-04-22 11:22:26,153 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:22:26,154 INFO sqlalchemy.engine.Engine [cached since 8.816s ago] (2,)
+2026-04-22 11:22:26,156 INFO sqlalchemy.engine.Engine INSERT INTO orders (user_id, table_id, booking_id, total_amount, status, created_at, updated_at) VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2), $5::orderstatus, $6::TIMESTAMP WITH TIME ZONE, $7::TIMESTAMP WITH TIME ZONE) RETURNING orders.id
+2026-04-22 11:22:26,157 INFO sqlalchemy.engine.Engine [generated in 0.00071s] (13, None, None, 0.0, 'CREATED', datetime.datetime(2026, 4, 22, 6, 22, 26, 156549), datetime.datetime(2026, 4, 22, 6, 22, 26, 156552))
+2026-04-22 11:22:26,172 INFO sqlalchemy.engine.Engine SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.id = $1::INTEGER
+2026-04-22 11:22:26,173 INFO sqlalchemy.engine.Engine [generated in 0.00097s] (603,)
+2026-04-22 11:22:26,175 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER)
+2026-04-22 11:22:26,176 INFO sqlalchemy.engine.Engine [cached since 205.8s ago] (8,)
+2026-04-22 11:22:26,179 INFO sqlalchemy.engine.Engine INSERT INTO order_items (order_id, dish_id, quantity, unit_price) VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2)) RETURNING order_items.id
+2026-04-22 11:22:26,180 INFO sqlalchemy.engine.Engine [generated in 0.00139s] (28, 603, 1, Decimal('38.00'))
+2026-04-22 11:22:26,184 INFO sqlalchemy.engine.Engine SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.id = $1::INTEGER
+2026-04-22 11:22:26,185 INFO sqlalchemy.engine.Engine [cached since 0.01281s ago] (901,)
+2026-04-22 11:22:26,186 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER)
+2026-04-22 11:22:26,187 INFO sqlalchemy.engine.Engine [cached since 205.8s ago] (13,)
+2026-04-22 11:22:26,189 INFO sqlalchemy.engine.Engine UPDATE orders SET total_amount=$1::NUMERIC(10, 2), updated_at=$2::TIMESTAMP WITH TIME ZONE WHERE orders.id = $3::INTEGER
+2026-04-22 11:22:26,190 INFO sqlalchemy.engine.Engine [generated in 0.00064s] (40.0, datetime.datetime(2026, 4, 22, 6, 22, 26, 189566), 28)
+2026-04-22 11:22:26,191 INFO sqlalchemy.engine.Engine INSERT INTO order_items (order_id, dish_id, quantity, unit_price) VALUES ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::NUMERIC(10, 2)) RETURNING order_items.id
+2026-04-22 11:22:26,192 INFO sqlalchemy.engine.Engine [cached since 0.01302s ago] (28, 901, 1, Decimal('2.00'))
+2026-04-22 11:22:26,193 INFO sqlalchemy.engine.Engine COMMIT
+2026-04-22 11:22:26,194 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:22:26,195 INFO sqlalchemy.engine.Engine SELECT orders.id, orders.user_id, orders.table_id, orders.booking_id, orders.total_amount, orders.status, orders.created_at, orders.updated_at 
+FROM orders 
+WHERE orders.id = $1::INTEGER
+2026-04-22 11:22:26,195 INFO sqlalchemy.engine.Engine [generated in 0.00047s] (28,)
+2026-04-22 11:22:26,209 INFO sqlalchemy.engine.Engine SELECT order_items.order_id AS order_items_order_id, order_items.id AS order_items_id, order_items.dish_id AS order_items_dish_id, order_items.quantity AS order_items_quantity, order_items.unit_price AS order_items_unit_price 
+FROM order_items 
+WHERE order_items.order_id IN ($1::INTEGER)
+2026-04-22 11:22:26,210 INFO sqlalchemy.engine.Engine [generated in 0.00092s] (28,)
+2026-04-22 11:22:26,213 INFO sqlalchemy.engine.Engine SELECT dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available, dishes.category_id AS dishes_category_id 
+FROM dishes 
+WHERE dishes.id IN ($1::INTEGER, $2::INTEGER)
+2026-04-22 11:22:26,213 INFO sqlalchemy.engine.Engine [generated in 0.00074s] (603, 901)
+INFO:     127.0.0.1:2859 - "POST /api/orders/ HTTP/1.1" 200 OK
+2026-04-22 11:22:26,216 INFO sqlalchemy.engine.Engine ROLLBACK
+AI WS: Disconnected
+AI WS: Disconnected
+2026-04-22 11:24:35,681 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:24:35,692 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:24:35,693 INFO sqlalchemy.engine.Engine [cached since 138.4s ago] ('12234@gmail.com',)
+2026-04-22 11:24:35,695 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:24:35,696 INFO sqlalchemy.engine.Engine [cached since 138.4s ago] (2,)
+INFO:     127.0.0.1:3029 - "GET /api/users/me HTTP/1.1" 200 OK
+2026-04-22 11:24:35,699 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:24:39,785 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:24:39,796 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:24:39,796 INFO sqlalchemy.engine.Engine [cached since 989.4s ago] ()
+2026-04-22 11:24:39,798 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:24:39,799 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:24:39,800 INFO sqlalchemy.engine.Engine [cached since 142.5s ago] ('12234@gmail.com',)
+INFO:     127.0.0.1:3034 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:24:39,801 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:24:39,802 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:24:39,803 INFO sqlalchemy.engine.Engine [cached since 142.5s ago] (2,)
+AI WS: User 12234@gmail.com connected
+2026-04-22 11:24:39,804 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:24:42,806 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:24:42,816 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:24:42,817 INFO sqlalchemy.engine.Engine [cached since 145.5s ago] ('12234@gmail.com',)
+2026-04-22 11:24:42,819 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:24:42,820 INFO sqlalchemy.engine.Engine [cached since 145.5s ago] (2,)
+AI WS: User 12234@gmail.com connected
+2026-04-22 11:24:42,821 INFO sqlalchemy.engine.Engine ROLLBACK
+AI WS: Received message: Привет...
+2026-04-22 11:24:52,760 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:24:52,761 INFO sqlalchemy.engine.Engine SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+2026-04-22 11:24:52,762 INFO sqlalchemy.engine.Engine [cached since 352.4s ago] ()
+2026-04-22 11:24:52,764 INFO sqlalchemy.engine.Engine SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+2026-04-22 11:24:52,765 INFO sqlalchemy.engine.Engine [cached since 352.4s ago] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+2026-04-22 11:24:52,769 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes) AS anon_1
+2026-04-22 11:24:52,770 INFO sqlalchemy.engine.Engine [generated in 0.00071s] ()
+2026-04-22 11:24:52,772 INFO sqlalchemy.engine.Engine SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+2026-04-22 11:24:52,772 INFO sqlalchemy.engine.Engine [generated in 0.00057s] (100, 0)
+2026-04-22 11:24:52,774 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER)
+2026-04-22 11:24:52,775 INFO sqlalchemy.engine.Engine [cached since 352.4s ago] (1, 2, 3, 5, 6, 8, 12, 13, 23)
+2026-04-22 11:24:52,777 INFO sqlalchemy.engine.Engine SELECT tables.id, tables.number, tables.capacity, tables.zone_id, tables.is_active, tables.x, tables.y, tables.width, tables.height, tables.type, tables.shape 
+FROM tables
+2026-04-22 11:24:52,777 INFO sqlalchemy.engine.Engine [generated in 0.00046s] ()
+2026-04-22 11:24:52,785 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings ORDER BY bookings.booking_time DESC
+2026-04-22 11:24:52,785 INFO sqlalchemy.engine.Engine [generated in 0.00062s] ()
+2026-04-22 11:24:52,791 INFO sqlalchemy.engine.Engine SELECT tables.id AS tables_id, tables.number AS tables_number, tables.capacity AS tables_capacity, tables.zone_id AS tables_zone_id, tables.is_active AS tables_is_active, tables.x AS tables_x, tables.y AS tables_y, tables.width AS tables_width, tables.height AS tables_height, tables.type AS tables_type, tables.shape AS tables_shape 
+FROM tables 
+WHERE tables.id IN ($1::INTEGER)
+2026-04-22 11:24:52,791 INFO sqlalchemy.engine.Engine [generated in 0.00038s] (93,)
+AI WS: Response finished
+2026-04-22 11:24:54,519 INFO sqlalchemy.engine.Engine SELECT chat_sessions.id, chat_sessions.user_id, chat_sessions.created_at 
+FROM chat_sessions 
+WHERE chat_sessions.user_id = $1::INTEGER ORDER BY chat_sessions.created_at DESC 
+ LIMIT $2::INTEGER
+2026-04-22 11:24:54,520 INFO sqlalchemy.engine.Engine [generated in 0.00119s] (13, 1)
+2026-04-22 11:24:54,525 INFO sqlalchemy.engine.Engine INSERT INTO chat_sessions (user_id, created_at) VALUES ($1::INTEGER, $2::TIMESTAMP WITH TIME ZONE) RETURNING chat_sessions.id
+2026-04-22 11:24:54,526 INFO sqlalchemy.engine.Engine [generated in 0.00102s] (13, datetime.datetime(2026, 4, 22, 6, 24, 54, 525914))
+2026-04-22 11:24:54,530 INFO sqlalchemy.engine.Engine INSERT INTO chat_messages (session_id, sender, content, created_at) SELECT p0::INTEGER, p1::chatsender, p2::VARCHAR, p3::TIMESTAMP WITH TIME ZONE FROM (VALUES ($1::INTEGER, $2::chatsender, $3::VARCHAR, $4::TIMESTAMP WITH TIME ZONE, 0), ($5::INTEGER, $6::chatsender, $7::VARCHAR, $8::TIMESTAMP WITH TIME ZONE, 1)) AS imp_sen(p0, p1, p2, p3, sen_counter) ORDER BY sen_counter RETURNING chat_messages.id, chat_messages.id AS id__1
+2026-04-22 11:24:54,531 INFO sqlalchemy.engine.Engine [generated in 0.00009s (insertmanyvalues) 1/1 (ordered)] (4, 'USER', 'Привет', datetime.datetime(2026, 4, 22, 6, 24, 54, 530058), 4, 'AI', 'Здравствуйте! Добро пожаловать в кафе Saray, расположенное в 20-м микрорайоне, 78, Худжанд. Мы рады приветствовать вас у нас. На данный момент времени - 06:24, 22 апреля. Что я могу вам предложить? Хотите забронировать столик или узнать наше меню?', datetime.datetime(2026, 4, 22, 6, 24, 54, 530060))
+2026-04-22 11:24:54,536 INFO sqlalchemy.engine.Engine COMMIT
+AI WS: Received message: Закажи мне завтрак сарай...
+AI WS: Handling tool call -> check_table_availability
+2026-04-22 11:25:07,034 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:25:07,037 INFO sqlalchemy.engine.Engine SELECT tables.id, tables.number, tables.capacity, tables.zone_id, tables.is_active, tables.x, tables.y, tables.width, tables.height, tables.type, tables.shape 
+FROM tables
+2026-04-22 11:25:07,037 INFO sqlalchemy.engine.Engine [cached since 14.26s ago] ()
+2026-04-22 11:25:07,047 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,048 INFO sqlalchemy.engine.Engine [generated in 0.00076s] (61, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,054 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,054 INFO sqlalchemy.engine.Engine [cached since 0.007507s ago] (62, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,056 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,056 INFO sqlalchemy.engine.Engine [cached since 0.009216s ago] (63, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,057 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,058 INFO sqlalchemy.engine.Engine [cached since 0.01093s ago] (64, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,059 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,060 INFO sqlalchemy.engine.Engine [cached since 0.01267s ago] (65, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,061 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,061 INFO sqlalchemy.engine.Engine [cached since 0.01452s ago] (66, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,063 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,063 INFO sqlalchemy.engine.Engine [cached since 0.01626s ago] (67, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,064 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,065 INFO sqlalchemy.engine.Engine [cached since 0.01806s ago] (68, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,066 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,067 INFO sqlalchemy.engine.Engine [cached since 0.01971s ago] (69, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,068 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,068 INFO sqlalchemy.engine.Engine [cached since 0.02141s ago] (70, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,069 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,071 INFO sqlalchemy.engine.Engine [cached since 0.02364s ago] (71, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,072 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,072 INFO sqlalchemy.engine.Engine [cached since 0.02526s ago] (72, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,073 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,074 INFO sqlalchemy.engine.Engine [cached since 0.02697s ago] (73, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,075 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,076 INFO sqlalchemy.engine.Engine [cached since 0.02867s ago] (74, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,077 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,077 INFO sqlalchemy.engine.Engine [cached since 0.03045s ago] (75, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,079 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,079 INFO sqlalchemy.engine.Engine [cached since 0.03223s ago] (76, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,080 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,081 INFO sqlalchemy.engine.Engine [cached since 0.03394s ago] (77, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,082 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,083 INFO sqlalchemy.engine.Engine [cached since 0.03561s ago] (78, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,084 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,084 INFO sqlalchemy.engine.Engine [cached since 0.03725s ago] (79, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,085 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,086 INFO sqlalchemy.engine.Engine [cached since 0.0389s ago] (80, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,087 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,087 INFO sqlalchemy.engine.Engine [cached since 0.04046s ago] (81, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,088 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,089 INFO sqlalchemy.engine.Engine [cached since 0.04199s ago] (82, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,090 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,090 INFO sqlalchemy.engine.Engine [cached since 0.04314s ago] (83, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,091 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,091 INFO sqlalchemy.engine.Engine [cached since 0.04439s ago] (84, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,092 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,093 INFO sqlalchemy.engine.Engine [cached since 0.04562s ago] (85, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,093 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,093 INFO sqlalchemy.engine.Engine [cached since 0.04657s ago] (86, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,094 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,094 INFO sqlalchemy.engine.Engine [cached since 0.04751s ago] (87, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,095 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,095 INFO sqlalchemy.engine.Engine [cached since 0.04844s ago] (88, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,096 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,097 INFO sqlalchemy.engine.Engine [cached since 0.04962s ago] (89, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,097 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,098 INFO sqlalchemy.engine.Engine [cached since 0.05092s ago] (90, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,099 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,099 INFO sqlalchemy.engine.Engine [cached since 0.05207s ago] (91, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,100 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,100 INFO sqlalchemy.engine.Engine [cached since 0.05302s ago] (92, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,101 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,101 INFO sqlalchemy.engine.Engine [cached since 0.05396s ago] (93, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,102 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,102 INFO sqlalchemy.engine.Engine [cached since 0.05494s ago] (94, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,102 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,103 INFO sqlalchemy.engine.Engine [cached since 0.05582s ago] (95, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,103 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,104 INFO sqlalchemy.engine.Engine [cached since 0.05673s ago] (96, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,104 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,105 INFO sqlalchemy.engine.Engine [cached since 0.05765s ago] (97, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,105 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,106 INFO sqlalchemy.engine.Engine [cached since 0.05874s ago] (98, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,106 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,107 INFO sqlalchemy.engine.Engine [cached since 0.05975s ago] (99, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,108 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,108 INFO sqlalchemy.engine.Engine [cached since 0.06117s ago] (100, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,109 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,109 INFO sqlalchemy.engine.Engine [cached since 0.06222s ago] (101, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,110 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,110 INFO sqlalchemy.engine.Engine [cached since 0.06327s ago] (102, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,111 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,111 INFO sqlalchemy.engine.Engine [cached since 0.06429s ago] (103, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,112 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,112 INFO sqlalchemy.engine.Engine [cached since 0.06539s ago] (104, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,113 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,113 INFO sqlalchemy.engine.Engine [cached since 0.06643s ago] (105, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,114 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,114 INFO sqlalchemy.engine.Engine [cached since 0.06746s ago] (106, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,115 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,115 INFO sqlalchemy.engine.Engine [cached since 0.06853s ago] (107, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,116 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,116 INFO sqlalchemy.engine.Engine [cached since 0.0695s ago] (108, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,117 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,117 INFO sqlalchemy.engine.Engine [cached since 0.07051s ago] (109, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,118 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,118 INFO sqlalchemy.engine.Engine [cached since 0.07149s ago] (110, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,119 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,119 INFO sqlalchemy.engine.Engine [cached since 0.07252s ago] (111, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,120 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,120 INFO sqlalchemy.engine.Engine [cached since 0.07343s ago] (112, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,121 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,121 INFO sqlalchemy.engine.Engine [cached since 0.07442s ago] (113, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,122 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,122 INFO sqlalchemy.engine.Engine [cached since 0.07538s ago] (114, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+2026-04-22 11:25:07,123 INFO sqlalchemy.engine.Engine SELECT bookings.id, bookings.user_id, bookings.table_id, bookings.booking_time, bookings.duration_minutes, bookings.guest_count, bookings.status, bookings.notes, bookings.created_at 
+FROM bookings 
+WHERE bookings.table_id = $1::INTEGER AND bookings.status IN ($3::bookingstatus, $4::bookingstatus) AND bookings.booking_time < $2::TIMESTAMP WITH TIME ZONE
+2026-04-22 11:25:07,123 INFO sqlalchemy.engine.Engine [cached since 0.07633s ago] (115, datetime.datetime(2024, 4, 22, 9, 0), 'PENDING', 'CONFIRMED')
+AI WS: Response finished
+2026-04-22 11:25:08,427 INFO sqlalchemy.engine.Engine SELECT chat_sessions.id, chat_sessions.user_id, chat_sessions.created_at 
+FROM chat_sessions 
+WHERE chat_sessions.user_id = $1::INTEGER ORDER BY chat_sessions.created_at DESC 
+ LIMIT $2::INTEGER
+2026-04-22 11:25:08,437 INFO sqlalchemy.engine.Engine [cached since 13.92s ago] (13, 1)
+2026-04-22 11:25:08,443 INFO sqlalchemy.engine.Engine SELECT chat_messages.session_id AS chat_messages_session_id, chat_messages.id AS chat_messages_id, chat_messages.sender AS chat_messages_sender, chat_messages.content AS chat_messages_content, chat_messages.created_at AS chat_messages_created_at 
+FROM chat_messages 
+WHERE chat_messages.session_id IN ($1::INTEGER)
+2026-04-22 11:25:08,443 INFO sqlalchemy.engine.Engine [generated in 0.00074s] (4,)
+2026-04-22 11:25:08,450 INFO sqlalchemy.engine.Engine INSERT INTO chat_messages (session_id, sender, content, created_at) SELECT p0::INTEGER, p1::chatsender, p2::VARCHAR, p3::TIMESTAMP WITH TIME ZONE FROM (VALUES ($1::INTEGER, $2::chatsender, $3::VARCHAR, $4::TIMESTAMP WITH TIME ZONE, 0), ($5::INTEGER, $6::chatsender, $7::VARCHAR, $8::TIMESTAMP WITH TIME ZONE, 1)) AS imp_sen(p0, p1, p2, p3, sen_counter) ORDER BY sen_counter RETURNING chat_messages.id, chat_messages.id AS id__1
+2026-04-22 11:25:08,451 INFO sqlalchemy.engine.Engine [cached since 13.92s ago (insertmanyvalues) 1/1 (ordered)] (4, 'USER', 'Закажи мне завтрак сарай', datetime.datetime(2026, 4, 22, 6, 25, 8, 450287), 4, 'AI', 'Доброе утро! На 7:00 у нас есть свободные столы. Я могу предложить стол №30, это классический столик на 4 человека. Хотите ли вы занять его?\n\nДалее ... (172 characters truncated) ... а, сыр, хлеб, чай и сок - 250 сом.\n* Завтрак "Вегетарианский" - омлет, сыр, хлеб, чай и сок - 200 сом.\n\nКакой вариант вам больше всего понравился?', datetime.datetime(2026, 4, 22, 6, 25, 8, 450289))
+2026-04-22 11:25:08,452 INFO sqlalchemy.engine.Engine COMMIT
+AI WS: Disconnected
+AI WS: Disconnected
+2026-04-22 11:26:57,918 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:26:57,928 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:26:57,928 INFO sqlalchemy.engine.Engine [cached since 1128s ago] ()
+INFO:     127.0.0.1:8275 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:26:57,931 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:26:57,946 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:26:57,947 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:26:57,948 INFO sqlalchemy.engine.Engine [cached since 280.6s ago] ('12234@gmail.com',)
+2026-04-22 11:26:57,950 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:26:57,951 INFO sqlalchemy.engine.Engine [cached since 280.6s ago] (2,)
+INFO:     127.0.0.1:8278 - "GET /api/users/me HTTP/1.1" 200 OK
+2026-04-22 11:26:57,953 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:26:57,984 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:26:57,986 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:26:57,988 INFO sqlalchemy.engine.Engine [cached since 280.7s ago] ('12234@gmail.com',)
+2026-04-22 11:26:57,991 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:26:57,992 INFO sqlalchemy.engine.Engine [cached since 280.7s ago] (2,)
+AI WS: User 12234@gmail.com connected
+2026-04-22 11:26:57,994 INFO sqlalchemy.engine.Engine ROLLBACK
+AI WS: Disconnected
+2026-04-22 11:27:31,802 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:27:31,804 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:27:31,804 INFO sqlalchemy.engine.Engine [cached since 1161s ago] ()
+INFO:     127.0.0.1:61194 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:27:31,808 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:27:31,811 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:27:31,812 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:27:31,813 INFO sqlalchemy.engine.Engine [cached since 1161s ago] ()
+INFO:     127.0.0.1:7658 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:27:31,815 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:27:46,314 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:27:46,315 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:27:46,316 INFO sqlalchemy.engine.Engine [cached since 1176s ago] ()
+INFO:     127.0.0.1:18955 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:27:46,318 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:27:46,324 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:27:46,325 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:27:46,326 INFO sqlalchemy.engine.Engine [cached since 1176s ago] ()
+INFO:     127.0.0.1:18956 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:27:46,328 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:28:33,510 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:28:33,511 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:28:33,512 INFO sqlalchemy.engine.Engine [cached since 1223s ago] ()
+2026-04-22 11:28:33,519 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:28:33,520 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:28:33,521 INFO sqlalchemy.engine.Engine [cached since 376.2s ago] ('12234@gmail.com',)
+2026-04-22 11:28:33,523 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:28:33,524 INFO sqlalchemy.engine.Engine [cached since 376.2s ago] (2,)
+INFO:     127.0.0.1:24147 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:28:33,525 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:24148 - "GET /api/users/me HTTP/1.1" 200 OK
+2026-04-22 11:28:33,528 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:28:33,568 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:28:33,569 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.hashed_password, users.full_name, users.phone_number, users.role_id, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = $1::VARCHAR
+2026-04-22 11:28:33,570 INFO sqlalchemy.engine.Engine [cached since 376.3s ago] ('12234@gmail.com',)
+2026-04-22 11:28:33,572 INFO sqlalchemy.engine.Engine SELECT roles.id AS roles_id, roles.name AS roles_name, roles.description AS roles_description 
+FROM roles 
+WHERE roles.id IN ($1::INTEGER)
+2026-04-22 11:28:33,573 INFO sqlalchemy.engine.Engine [cached since 376.2s ago] (2,)
+AI WS: User 12234@gmail.com connected
+2026-04-22 11:28:33,574 INFO sqlalchemy.engine.Engine ROLLBACK
+AI WS: Disconnected
+2026-04-22 11:31:13,850 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:31:13,860 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:31:13,861 INFO sqlalchemy.engine.Engine [cached since 1383s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:31:13,863 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:31:35,759 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:31:35,761 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:31:35,762 INFO sqlalchemy.engine.Engine [cached since 1405s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:31:35,765 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:31:36,225 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:31:36,226 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:31:36,227 INFO sqlalchemy.engine.Engine [cached since 1406s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:31:36,230 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:32:04,503 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:32:04,507 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:32:04,509 INFO sqlalchemy.engine.Engine [cached since 1434s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:32:04,513 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:33:13,442 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:33:13,453 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:33:13,455 INFO sqlalchemy.engine.Engine [cached since 1503s ago] ()
+INFO:     217.8.42.135:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:33:13,459 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:33:37,921 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:33:37,931 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:33:37,932 INFO sqlalchemy.engine.Engine [cached since 1528s ago] ()
+INFO:     217.8.42.165:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:33:37,934 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:34:19,250 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:34:19,252 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:34:19,253 INFO sqlalchemy.engine.Engine [cached since 1569s ago] ()
+INFO:     127.0.0.1:36699 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:34:19,256 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:34:19,259 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:34:19,259 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:34:19,260 INFO sqlalchemy.engine.Engine [cached since 1569s ago] ()
+INFO:     127.0.0.1:55497 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:34:19,262 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:34:20,394 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:34:20,406 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:34:20,406 INFO sqlalchemy.engine.Engine [cached since 1570s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:34:20,408 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:34:20,764 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:34:20,767 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:34:20,767 INFO sqlalchemy.engine.Engine [cached since 1570s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:34:20,770 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:34:46,490 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:34:46,500 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:34:46,501 INFO sqlalchemy.engine.Engine [cached since 1596s ago] ()
+INFO:     217.8.42.135:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:34:46,505 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:35:33,961 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:35:33,963 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:35:33,964 INFO sqlalchemy.engine.Engine [cached since 1644s ago] ()
+INFO:     127.0.0.1:28916 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:35:33,966 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:35:33,969 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:35:33,970 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:35:33,970 INFO sqlalchemy.engine.Engine [cached since 1644s ago] ()
+INFO:     127.0.0.1:28917 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:35:33,972 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:35:48,745 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:35:48,757 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:35:48,759 INFO sqlalchemy.engine.Engine [cached since 1658s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:35:48,763 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:35:49,195 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:35:49,205 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:35:49,206 INFO sqlalchemy.engine.Engine [cached since 1659s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:35:49,209 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:39:00,662 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:39:00,673 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:39:00,674 INFO sqlalchemy.engine.Engine [cached since 1850s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:39:00,679 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:39:01,242 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:39:01,245 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:39:01,247 INFO sqlalchemy.engine.Engine [cached since 1851s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:39:01,252 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:40:27,383 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:40:27,386 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:40:27,387 INFO sqlalchemy.engine.Engine [cached since 1937s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:40:27,390 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:40:27,697 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:40:27,699 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:40:27,699 INFO sqlalchemy.engine.Engine [cached since 1937s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:40:27,701 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:40:40,731 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:40:40,734 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:40:40,736 INFO sqlalchemy.engine.Engine [cached since 1950s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:40:40,740 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:40:53,741 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:40:53,743 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes 
+WHERE dishes.is_available = true) AS anon_1
+2026-04-22 11:40:53,744 INFO sqlalchemy.engine.Engine [cached since 1313s ago] ()
+2026-04-22 11:40:53,746 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:40:53,747 INFO sqlalchemy.engine.Engine SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+2026-04-22 11:40:53,748 INFO sqlalchemy.engine.Engine [cached since 1313s ago] ()
+2026-04-22 11:40:53,751 INFO sqlalchemy.engine.Engine SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.is_available = true 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+2026-04-22 11:40:53,752 INFO sqlalchemy.engine.Engine [cached since 1313s ago] (200, 0)
+2026-04-22 11:40:53,756 INFO sqlalchemy.engine.Engine SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+2026-04-22 11:40:53,757 INFO sqlalchemy.engine.Engine [cached since 1313s ago] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+2026-04-22 11:40:53,764 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER)
+2026-04-22 11:40:53,766 INFO sqlalchemy.engine.Engine [cached since 1313s ago] (1, 2, 3, 4, 5, 6, 8, 12, 13, 16, 23, 25)
+INFO:     77.247.198.100:0 - "GET /api/categories/ HTTP/1.1" 200 OK
+2026-04-22 11:40:53,794 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     77.247.198.100:0 - "GET /api/dishes/?size=200&in_stock=true HTTP/1.1" 200 OK
+2026-04-22 11:40:53,813 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:41:33,026 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:41:33,037 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:41:33,039 INFO sqlalchemy.engine.Engine [cached since 2003s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:41:33,044 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:44:18,226 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:44:18,227 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:44:18,228 INFO sqlalchemy.engine.Engine [cached since 2168s ago] ()
+INFO:     127.0.0.1:55018 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:44:18,231 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:44:18,235 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:44:18,236 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:44:18,237 INFO sqlalchemy.engine.Engine [cached since 2168s ago] ()
+INFO:     127.0.0.1:55019 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:44:18,241 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:44:27,584 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:44:27,592 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:44:27,593 INFO sqlalchemy.engine.Engine [cached since 2177s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:44:27,597 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:44:27,942 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:44:27,945 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:44:27,947 INFO sqlalchemy.engine.Engine [cached since 2178s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:44:27,953 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:58:56,147 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:58:56,149 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:58:56,150 INFO sqlalchemy.engine.Engine [cached since 3046s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:58:56,153 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:59:00,255 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:59:00,268 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:59:00,270 INFO sqlalchemy.engine.Engine [cached since 3050s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:59:00,276 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:59:34,913 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:59:34,915 INFO sqlalchemy.engine.Engine SELECT site_settings.id, site_settings.key, site_settings.value, site_settings.description 
+FROM site_settings
+2026-04-22 11:59:34,917 INFO sqlalchemy.engine.Engine [cached since 3085s ago] ()
+INFO:     77.247.198.100:0 - "GET /api/settings/ HTTP/1.1" 200 OK
+2026-04-22 11:59:34,922 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:59:57,834 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:59:57,835 INFO sqlalchemy.engine.Engine SELECT categories.id, categories.name, categories.display_order 
+FROM categories ORDER BY categories.display_order
+2026-04-22 11:59:57,836 INFO sqlalchemy.engine.Engine [cached since 2458s ago] ()
+2026-04-22 11:59:57,837 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-04-22 11:59:57,838 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT dishes.id AS id, dishes.name AS name, dishes.description AS description, dishes.price AS price, dishes.image_url AS image_url, dishes.is_available AS is_available, dishes.category_id AS category_id 
+FROM dishes 
+WHERE dishes.is_available = true) AS anon_1
+2026-04-22 11:59:57,840 INFO sqlalchemy.engine.Engine [cached since 2458s ago] ()
+2026-04-22 11:59:57,844 INFO sqlalchemy.engine.Engine SELECT dishes.category_id AS dishes_category_id, dishes.id AS dishes_id, dishes.name AS dishes_name, dishes.description AS dishes_description, dishes.price AS dishes_price, dishes.image_url AS dishes_image_url, dishes.is_available AS dishes_is_available 
+FROM dishes 
+WHERE dishes.category_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER, $13::INTEGER, $14::INTEGER, $15::INTEGER, $16::INTEGER, $17::INTEGER)
+2026-04-22 11:59:57,845 INFO sqlalchemy.engine.Engine [cached since 2458s ago] (23, 25, 24, 1, 2, 3, 4, 6, 5, 7, 22, 8, 9, 12, 13, 14, 16)
+2026-04-22 11:59:57,847 INFO sqlalchemy.engine.Engine SELECT dishes.id, dishes.name, dishes.description, dishes.price, dishes.image_url, dishes.is_available, dishes.category_id 
+FROM dishes 
+WHERE dishes.is_available = true 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+2026-04-22 11:59:57,849 INFO sqlalchemy.engine.Engine [cached since 2457s ago] (200, 0)
+INFO:     77.247.198.100:0 - "GET /api/categories/ HTTP/1.1" 200 OK
+2026-04-22 11:59:57,868 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-04-22 11:59:57,870 INFO sqlalchemy.engine.Engine SELECT categories.id AS categories_id, categories.name AS categories_name, categories.display_order AS categories_display_order 
+FROM categories 
+WHERE categories.id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6::INTEGER, $7::INTEGER, $8::INTEGER, $9::INTEGER, $10::INTEGER, $11::INTEGER, $12::INTEGER)
+2026-04-22 11:59:57,871 INFO sqlalchemy.engine.Engine [cached since 2458s ago] (1, 2, 3, 4, 5, 6, 8, 12, 13, 16, 23, 25)
+INFO:     77.247.198.100:0 - "GET /api/dishes/?size=200&in_stock=true HTTP/1.1" 200 OK
+2026-04-22 11:59:57,886 INFO sqlalchemy.engine.Engine ROLLBACK

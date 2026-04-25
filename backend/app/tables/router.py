@@ -56,7 +56,8 @@ async def list_tables(
 async def get_tables_with_availability(
     db: Annotated[AsyncSession, Depends(get_db)],
     time: Annotated[Optional[datetime], Query()] = None,
-    duration: int = 120
+    duration: Annotated[int, Query(gt=0)] = 120,
+    guest_count: Annotated[Optional[int], Query(ge=1)] = None
 ):
     from ..bookings.service import check_availability
     from .crud import get_tables
@@ -64,11 +65,12 @@ async def get_tables_with_availability(
     if not time:
         time = datetime.utcnow()
     
-    tables = await get_tables(db)
+    tables = await get_tables(db, active_only=True)
     result = []
     
     for t in tables:
-        available = await check_availability(db, t.id, time, duration)
+        has_capacity = guest_count is None or t.capacity >= guest_count
+        available = has_capacity and await check_availability(db, t.id, time, duration)
         result.append({
             "id": t.id,
             "number": t.number,

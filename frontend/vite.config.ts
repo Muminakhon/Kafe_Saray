@@ -17,6 +17,14 @@ export default defineConfig({
     allowedHosts: true,
 
     proxy: {
+      "/api/dishes": {
+        target: "http://155.212.216.128",
+        changeOrigin: true,
+      },
+      "/api/categories": {
+        target: "http://155.212.216.128",
+        changeOrigin: true,
+      },
       "/api": {
         target: "http://localhost:8000",
         changeOrigin: true,
